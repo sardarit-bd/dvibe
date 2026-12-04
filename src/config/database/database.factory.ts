@@ -4,10 +4,7 @@ import type {
   DatabaseProvider,
 } from "./database.types.js";
 
-const registry = new Map<
-  DatabaseProvider,
-  DatabaseAdapterConstructor
->();
+const registry = new Map<DatabaseProvider, DatabaseAdapterConstructor>();
 
 export function registerDatabase(
   provider: DatabaseProvider,
@@ -20,9 +17,7 @@ export function registerDatabase(
   registry.set(provider, adapter);
 }
 
-export function createDatabase(
-  provider: DatabaseProvider,
-): DatabaseAdapter {
+export function createDatabase(provider: DatabaseProvider): DatabaseAdapter {
   const Adapter = registry.get(provider);
 
   if (!Adapter) {

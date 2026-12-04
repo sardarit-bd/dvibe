@@ -4,11 +4,11 @@ This guide explains how to set up, develop, test, build, and maintain the backen
 
 ## Requirements
 
-* Node.js 22+
-* npm
-* PostgreSQL or Supabase
-* Git
-* Docker (optional)
+- Node.js 22+
+- npm
+- PostgreSQL or Supabase
+- Git
+- Docker (optional)
 
 ## Installation
 
@@ -116,18 +116,18 @@ Run the project's configured test scripts when available. Verify API behavior, v
 
 ## Common Docker Issues
 
-* **Database connection fails:** Check `DATABASE_URL`; inside Docker, use `host.docker.internal` for host-based PostgreSQL.
-* **Port already in use:** Stop the conflicting container or change the host port mapping.
-* **Hot reload fails:** Verify source bind mounts and the `npm run dev` command.
-* **Prisma errors:** Run `npx prisma generate` and verify the schema and database configuration.
-* **Container crashes:** Inspect logs using `docker logs --tail 100 express-api-dev`.
+- **Database connection fails:** Check `DATABASE_URL`; inside Docker, use `host.docker.internal` for host-based PostgreSQL.
+- **Port already in use:** Stop the conflicting container or change the host port mapping.
+- **Hot reload fails:** Verify source bind mounts and the `npm run dev` command.
+- **Prisma errors:** Run `npx prisma generate` and verify the schema and database configuration.
+- **Container crashes:** Inspect logs using `docker logs --tail 100 express-api-dev`.
 
 ## Development Guidelines
 
-* Follow the existing modular architecture.
-* Keep business logic in services and database queries in repositories.
-* Validate request data using the existing Yup validation patterns.
-* Reuse shared middleware, error handlers, and response utilities.
-* Preserve existing API contracts and business logic.
-* Make minimal, targeted changes and test them before committing.
-* Never commit secrets or production credentials.
+- Follow the existing modular architecture.
+- Keep business logic in services and database queries in repositories.
+- Validate request data using the existing Yup validation patterns.
+- Reuse shared middleware, error handlers, and response utilities.
+- Preserve existing API contracts and business logic.
+- Make minimal, targeted changes and test them before committing.
+- Never commit secrets or production credentials.

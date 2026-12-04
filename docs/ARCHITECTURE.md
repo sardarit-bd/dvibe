@@ -78,26 +78,26 @@ src/
 
 ## Layer Responsibilities
 
-* **Routes:** Define endpoints and connect middleware to controllers.
-* **Middleware:** Handle authentication, validation, rate limiting, security, and request processing.
-* **Controllers:** Handle HTTP requests and responses; delegate business operations to services.
-* **Services:** Contain business logic and coordinate operations.
-* **Repositories:** Handle database queries and data access.
-* **Validators:** Validate request data using Yup schemas.
-* **Types:** Define shared TypeScript types and Express extensions.
-* **Shared Utilities:** Provide common errors, responses, logging, and upload functionality.
-* **Config / Lib:** Initialize external services and shared clients, such as Prisma.
+- **Routes:** Define endpoints and connect middleware to controllers.
+- **Middleware:** Handle authentication, validation, rate limiting, security, and request processing.
+- **Controllers:** Handle HTTP requests and responses; delegate business operations to services.
+- **Services:** Contain business logic and coordinate operations.
+- **Repositories:** Handle database queries and data access.
+- **Validators:** Validate request data using Yup schemas.
+- **Types:** Define shared TypeScript types and Express extensions.
+- **Shared Utilities:** Provide common errors, responses, logging, and upload functionality.
+- **Config / Lib:** Initialize external services and shared clients, such as Prisma.
 
 ## Development Rules
 
-* Keep business logic out of controllers and routes.
-* Keep database queries in repositories when following the repository pattern.
-* Reuse shared middleware, errors, and response utilities.
-* Validate incoming request data before processing it.
-* Use environment variables for credentials and configuration.
-* Add unit and integration tests for relevant functionality.
-* Follow existing naming conventions and module patterns.
-* Avoid unnecessary abstractions; preserve existing behavior when modifying code.
+- Keep business logic out of controllers and routes.
+- Keep database queries in repositories when following the repository pattern.
+- Reuse shared middleware, errors, and response utilities.
+- Validate incoming request data before processing it.
+- Use environment variables for credentials and configuration.
+- Add unit and integration tests for relevant functionality.
+- Follow existing naming conventions and module patterns.
+- Avoid unnecessary abstractions; preserve existing behavior when modifying code.
 
 ## AI Coding Instructions
 
