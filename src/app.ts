@@ -31,7 +31,13 @@ import languageRoutes, {
   translationRouter as translationRoutes,
   adminTranslationRouter as adminTranslationRoutes,
 } from "./modules/language/languageRoutes.js";
-import eventRoutes from "./modules/event/eventRoutes.js";
+import eventRoutes, {
+  adminEventRouter as adminEventRoutes,
+} from "./modules/event/eventRoutes.js";
+import sunsetRoutes, {
+  adminSunsetRouter as adminSunsetRoutes,
+} from "./modules/sunset/sunsetRoutes.js";
+import uploadRoutes from "./modules/upload/uploadRoutes.js";
 import vibeRoutes from "./modules/vibe/vibeRoutes.js";
 import { getUploadDir } from "./modules/media/mediaStorage.js";
 const app: Application = express();
@@ -149,6 +155,10 @@ app.use("/api/languages", languageRoutes);
 app.use("/api/translations", translationRoutes);
 app.use("/api/admin/translations", adminTranslationRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/admin/events", adminEventRoutes);
+app.use("/api/sunset-spots", sunsetRoutes);
+app.use("/api/admin/sunset-spots", adminSunsetRoutes);
+app.use("/api/admin/uploads", uploadRoutes);
 app.use("/api/vibes", vibeRoutes);
 app.use(errorHandler);
 

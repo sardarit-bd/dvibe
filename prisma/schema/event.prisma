@@ -4,6 +4,12 @@ enum EventStatus {
   CANCELLED
 }
 
+enum EventCategory {
+  LIVE_MUSIC
+  EVENTS
+  NIGHTLIFE
+}
+
 enum VibeStatus {
   DRAFT
   PUBLISHED
@@ -16,17 +22,27 @@ enum VibeCategory {
 }
 
 model Event {
-  id          String      @id @default(uuid())
-  title       String
-  description String?
-  location    String
-  eventDate   DateTime    @db.Date
-  startTime   String
-  endTime     String?
-  image       String?
-  status      EventStatus @default(PUBLISHED)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id              String        @id @default(uuid())
+  title           String
+  description     String?
+  location        String
+  eventDate       DateTime      @db.Date
+  endDate         DateTime?     @db.Date
+  startTime       String
+  endTime         String?
+  image           String?
+  category        EventCategory @default(EVENTS)
+  city            String        @default("mindelo")
+  venueName       String?
+  venueAddress    String?
+  venueMapUrl     String?
+  bookingWhatsapp String?
+  tickets         Json          @default("[]")
+  highlights      Json          @default("[]")
+  policy          Json          @default("[]")
+  status          EventStatus   @default(PUBLISHED)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([status, eventDate])
 }
