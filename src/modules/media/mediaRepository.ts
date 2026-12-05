@@ -96,6 +96,16 @@ export const createPhoto = async (
   return db.restaurantPhoto.create({ data, select: photoSelect });
 };
 
+export const findPhotosByRestaurantId = async (
+  restaurantId: string,
+): Promise<PhotoWithMedia[]> => {
+  return db.restaurantPhoto.findMany({
+    where: { restaurantId },
+    select: photoSelect,
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+  });
+};
+
 export const findOwnedPhoto = async (
   id: string,
   restaurantId: string,

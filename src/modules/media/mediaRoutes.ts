@@ -110,6 +110,27 @@ partnerPhotoRouter.use(...partnerOnly);
 /**
  * @openapi
  * /api/partner/restaurant/photos:
+ *   get:
+ *     tags: [Partner Restaurant]
+ *     summary: List restaurant photos
+ *     description: Returns the authenticated partner's gallery photos with their media, sorted by sortOrder ascending.
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Restaurant photos fetched successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Restaurant not found
+ */
+partnerPhotoRouter.get("/", mediaController.listPhotos);
+
+/**
+ * @openapi
+ * /api/partner/restaurant/photos:
  *   post:
  *     tags: [Partner Restaurant]
  *     summary: Add restaurant photo
@@ -135,7 +156,11 @@ partnerPhotoRouter.use(...partnerOnly);
  *       409:
  *         description: Media is already a restaurant photo
  */
-partnerPhotoRouter.post("/", validate(addPhotoSchema), mediaController.addPhoto);
+partnerPhotoRouter.post(
+  "/",
+  validate(addPhotoSchema),
+  mediaController.addPhoto,
+);
 
 /**
  * @openapi

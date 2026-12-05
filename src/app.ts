@@ -45,10 +45,21 @@ app.use(
   },
   express.static(getUploadDir(), { dotfiles: "deny", index: false }),
 );
+const isPartnerRequest = (req: Request): boolean =>
+  req.path.startsWith("/api/partner");
+
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 100,
+    skip: isPartnerRequest,
+  }),
+);
+app.use(
+  "/api/partner",
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 1000,
   }),
 );
 const swaggerCustomCss = `

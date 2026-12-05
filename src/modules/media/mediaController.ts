@@ -62,6 +62,25 @@ export const addPhoto = async (
   }
 };
 
+export const listPhotos = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    const photos = await mediaService.listPhotos(ownerId(req));
+    sendResponse(
+      res,
+      200,
+      true,
+      "Restaurant photos fetched successfully",
+      photos,
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const removePhoto = async (
   req: Request,
   res: Response,

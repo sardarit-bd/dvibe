@@ -1,6 +1,8 @@
 enum UserRole {
   user
   solver
+  RESTAURANT_OWNER
+  ADMIN
 }
 
 model User {

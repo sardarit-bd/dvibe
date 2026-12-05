@@ -123,6 +123,14 @@ export const addPhoto = async (
   });
 };
 
+export const listPhotos = async (
+  ownerId: string,
+): Promise<PhotoWithMedia[]> => {
+  const restaurantId = await getOwnerRestaurantId(ownerId);
+
+  return mediaRepository.findPhotosByRestaurantId(restaurantId);
+};
+
 export const removePhoto = async (
   ownerId: string,
   id: string,
