@@ -60,6 +60,30 @@ partnerRouter.use(authMiddleware, authorize("RESTAURANT_OWNER", "ADMIN"));
 
 /**
  * @openapi
+ * /api/partner/menu:
+ *   get:
+ *     tags: [Partner Menu]
+ *     summary: Get the full partner menu
+ *     description: >
+ *       Returns every category (including inactive and empty ones) with every
+ *       item (including unavailable ones), ordered by sortOrder then creation
+ *       time. Unlike the public menu, nothing is hidden. Includes translations.
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Partner menu fetched successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Restaurant not found
+ */
+partnerRouter.get("/", menuController.getPartnerMenu);
+
+/**
+ * @openapi
  * /api/partner/menu/categories:
  *   post:
  *     tags: [Partner Menu]

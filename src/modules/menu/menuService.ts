@@ -5,6 +5,7 @@ import type {
   CreateItemInput,
   MenuCategory,
   MenuItem,
+  PartnerMenuCategory,
   PublicCategory,
   PublicMenuCategory,
   UpdateAvailabilityInput,
@@ -74,6 +75,13 @@ export const getPublicCategories = async (
   return menuRepository.findVisibleCategories(restaurantId);
 };
 
+export const getPartnerMenu = async (
+  ownerId: string,
+): Promise<PartnerMenuCategory[]> => {
+  const restaurantId = await getOwnerRestaurantId(ownerId);
+
+  return menuRepository.findPartnerMenu(restaurantId);
+};
 /* ---------- partner: categories ---------- */
 
 export const createCategory = async (

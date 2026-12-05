@@ -1,8 +1,11 @@
+export type Translations = Record<string, Record<string, string>>;
+
 export interface MenuCategory {
   id: string;
   restaurantId: string;
   name: string;
   description: string | null;
+  translations: unknown;
   sortOrder: number;
   isActive: boolean;
   createdAt: Date;
@@ -15,6 +18,7 @@ export interface MenuItem {
   categoryId: string;
   name: string;
   description: string | null;
+  translations: unknown;
   price: string;
   image: string | null;
   isAvailable: boolean;
@@ -22,10 +26,15 @@ export interface MenuItem {
   updatedAt: Date;
 }
 
+export interface PartnerMenuCategory extends MenuCategory {
+  items: MenuItem[];
+}
+
 export interface PublicCategory {
   id: string;
   name: string;
   description: string | null;
+  translations: unknown;
   sortOrder: number;
 }
 
@@ -33,6 +42,7 @@ export interface PublicMenuItem {
   id: string;
   name: string;
   description: string | null;
+  translations: unknown;
   price: string;
   image: string | null;
 }
@@ -44,6 +54,7 @@ export interface PublicMenuCategory extends PublicCategory {
 export interface CreateCategoryInput {
   name: string;
   description?: string | null;
+  translations?: Translations | null;
   sortOrder?: number;
   isActive?: boolean;
 }
@@ -51,6 +62,7 @@ export interface CreateCategoryInput {
 export interface UpdateCategoryInput {
   name?: string;
   description?: string | null;
+  translations?: Translations | null;
   sortOrder?: number;
   isActive?: boolean;
 }
@@ -59,6 +71,7 @@ export interface CreateItemInput {
   categoryId: string;
   name: string;
   description?: string | null;
+  translations?: Translations | null;
   price: number;
   image?: string | null;
 }
@@ -67,6 +80,7 @@ export interface UpdateItemInput {
   categoryId?: string;
   name?: string;
   description?: string | null;
+  translations?: Translations | null;
   price?: number;
   image?: string | null;
 }

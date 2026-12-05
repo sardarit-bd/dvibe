@@ -34,6 +34,19 @@ export const getCategories = async (
   }
 };
 
+export const getPartnerMenu = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    const menu = await menuService.getPartnerMenu(ownerId(req));
+    sendResponse(res, 200, true, "Partner menu fetched successfully", menu);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const createCategory = async (
   req: Request,
   res: Response,

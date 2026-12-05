@@ -1,11 +1,14 @@
 import { db } from "../../config/database/index.js";
+import { Prisma } from "../../../generated/prisma/client.js";
 import type {
   CreateCategoryData,
   CreateItemData,
   MenuCategory,
   MenuItem,
+  PartnerMenuCategory,
   PublicMenuCategory,
   PublicCategory,
+  Translations,
   UpdateCategoryInput,
   UpdateItemInput,
 } from "./menuTypes.js";
@@ -23,10 +26,19 @@ const withPrice = <T extends { price: { toString(): string } }>(
 
 const toItem = (item: WithDecimalPrice<MenuItem>): MenuItem => withPrice(item);
 
+const toJson = (
+  value: Translations | null | undefined,
+): Prisma.InputJsonValue | typeof Prisma.JsonNull | undefined => {
+  if (value === undefined) return undefined;
+  if (value === null) return Prisma.JsonNull;
+  return value;
+};
+
 const publicItemSelect = {
   id: true,
   name: true,
   description: true,
+  translations: true,
   price: true,
   image: true,
 } as const;
@@ -69,7 +81,13 @@ export const findVisibleCategories = async (
 ): Promise<PublicCategory[]> => {
   return db.menuCategory.findMany({
     where: visibleCategoryWhere(restaurantId),
-    select: { id: true, name: true, description: true, sortOrder: true },
+    select: {
+      id: true,
+      name: true,
+      description: true,
+      translations: true,
+      sortOrder: true,
+    },
     orderBy: categoryOrder,
   });
 };
@@ -83,6 +101,7 @@ export const findVisibleMenu = async (
       id: true,
       name: true,
       description: true,
+      translations: true,
       sortOrder: true,
       items: {
         where: { isAvailable: true },
@@ -90,6 +109,23 @@ export const findVisibleMenu = async (
         orderBy: { createdAt: "asc" },
       },
     },
+    orderBy: categoryOrder,
+  });
+
+  return categories.map((category) => ({
+    ...category,
+    items: category.items.map(withPrice),
+  }));
+};
+
+/* ---------- partner: full menu ---------- */
+
+export const findPartnerMenu = async (
+  restaurantId: string,
+): Promise<PartnerMenuCategory[]> => {
+  const categories = await db.menuCategory.findMany({
+    where: { restaurantId },
+    include: { items: { orderBy: { createdAt: "asc" } } },
     orderBy: categoryOrder,
   });
 
@@ -121,14 +157,23 @@ export const findCategoryByName = async (
 export const createCategory = async (
   data: CreateCategoryData,
 ): Promise<MenuCategory> => {
-  return db.menuCategory.create({ data });
+  const { translations, ...rest } = data;
+
+  return db.menuCategory.create({
+    data: { ...rest, translations: toJson(translations) },
+  });
 };
 
 export const updateCategory = async (
   id: string,
   data: UpdateCategoryInput,
 ): Promise<MenuCategory> => {
-  return db.menuCategory.update({ where: { id }, data });
+  const { translations, ...rest } = data;
+
+  return db.menuCategory.update({
+    where: { id },
+    data: { ...rest, translations: toJson(translations) },
+  });
 };
 
 export const countItemsInCategory = async (
@@ -152,14 +197,27 @@ export const findItemById = async (
 };
 
 export const createItem = async (data: CreateItemData): Promise<MenuItem> => {
-  return toItem(await db.menuItem.create({ data }));
+  const { translations, ...rest } = data;
+
+  return toItem(
+    await db.menuItem.create({
+      data: { ...rest, translations: toJson(translations) },
+    }),
+  );
 };
 
 export const updateItem = async (
   id: string,
   data: UpdateItemInput,
 ): Promise<MenuItem> => {
-  return toItem(await db.menuItem.update({ where: { id }, data }));
+  const { translations, ...rest } = data;
+
+  return toItem(
+    await db.menuItem.update({
+      where: { id },
+      data: { ...rest, translations: toJson(translations) },
+    }),
+  );
 };
 
 export const updateItemAvailability = async (

@@ -79,3 +79,21 @@ Partner endpoints have their own rate limit of 1000 requests per 15 minutes per 
 | GET | `/api/partner/restaurant/photos` | List the partner's gallery photos with media, sorted by `sortOrder` ascending (new) |
 | POST | `/api/partner/restaurant/photos` | Add an uploaded media file to the gallery |
 | DELETE | `/api/partner/restaurant/photos/{id}` | Remove a gallery entry (the media file stays until deleted via `/api/media/{id}`) |
+
+
+### Partner Menu
+
+| Method | Path | Description |
+| ------ | ---- | ----------- |
+| GET | `/api/partner/menu` | Full menu with all categories and items, including empty, inactive and unavailable ones (new) |
+| POST | `/api/partner/menu/categories` | Create a category |
+| PUT | `/api/partner/menu/categories/{id}` | Update a category |
+| DELETE | `/api/partner/menu/categories/{id}` | Delete a category (409 if it still has items) |
+| POST | `/api/partner/menu/items` | Create a menu item |
+| PUT | `/api/partner/menu/items/{id}` | Update a menu item |
+| DELETE | `/api/partner/menu/items/{id}` | Delete a menu item |
+| PATCH | `/api/partner/menu/items/{id}/availability` | Toggle availability |
+
+### Menu Translations
+
+Categories and menu items accept an optional `translations` object keyed by language code, for example `{ "pt": { "name": "Sopa", "description": "Quente" } }`. Only `name` and `description` are allowed per language, and all values must be strings. The plain `name` and `description` are the fallback. Send `null` to clear all translations. Public menu endpoints (`/api/restaurants/{id}/menu` and `/categories`) now return `translations` too.
