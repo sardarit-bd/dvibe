@@ -30,9 +30,16 @@ export type EventMinAggregateOutputType = {
   description: string | null
   location: string | null
   eventDate: Date | null
+  endDate: Date | null
   startTime: string | null
   endTime: string | null
   image: string | null
+  category: $Enums.EventCategory | null
+  city: string | null
+  venueName: string | null
+  venueAddress: string | null
+  venueMapUrl: string | null
+  bookingWhatsapp: string | null
   status: $Enums.EventStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -44,9 +51,16 @@ export type EventMaxAggregateOutputType = {
   description: string | null
   location: string | null
   eventDate: Date | null
+  endDate: Date | null
   startTime: string | null
   endTime: string | null
   image: string | null
+  category: $Enums.EventCategory | null
+  city: string | null
+  venueName: string | null
+  venueAddress: string | null
+  venueMapUrl: string | null
+  bookingWhatsapp: string | null
   status: $Enums.EventStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,9 +72,19 @@ export type EventCountAggregateOutputType = {
   description: number
   location: number
   eventDate: number
+  endDate: number
   startTime: number
   endTime: number
   image: number
+  category: number
+  city: number
+  venueName: number
+  venueAddress: number
+  venueMapUrl: number
+  bookingWhatsapp: number
+  tickets: number
+  highlights: number
+  policy: number
   status: number
   createdAt: number
   updatedAt: number
@@ -74,9 +98,16 @@ export type EventMinAggregateInputType = {
   description?: true
   location?: true
   eventDate?: true
+  endDate?: true
   startTime?: true
   endTime?: true
   image?: true
+  category?: true
+  city?: true
+  venueName?: true
+  venueAddress?: true
+  venueMapUrl?: true
+  bookingWhatsapp?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -88,9 +119,16 @@ export type EventMaxAggregateInputType = {
   description?: true
   location?: true
   eventDate?: true
+  endDate?: true
   startTime?: true
   endTime?: true
   image?: true
+  category?: true
+  city?: true
+  venueName?: true
+  venueAddress?: true
+  venueMapUrl?: true
+  bookingWhatsapp?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -102,9 +140,19 @@ export type EventCountAggregateInputType = {
   description?: true
   location?: true
   eventDate?: true
+  endDate?: true
   startTime?: true
   endTime?: true
   image?: true
+  category?: true
+  city?: true
+  venueName?: true
+  venueAddress?: true
+  venueMapUrl?: true
+  bookingWhatsapp?: true
+  tickets?: true
+  highlights?: true
+  policy?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -189,9 +237,19 @@ export type EventGroupByOutputType = {
   description: string | null
   location: string
   eventDate: Date
+  endDate: Date | null
   startTime: string
   endTime: string | null
   image: string | null
+  category: $Enums.EventCategory
+  city: string
+  venueName: string | null
+  venueAddress: string | null
+  venueMapUrl: string | null
+  bookingWhatsapp: string | null
+  tickets: runtime.JsonValue
+  highlights: runtime.JsonValue
+  policy: runtime.JsonValue
   status: $Enums.EventStatus
   createdAt: Date
   updatedAt: Date
@@ -224,9 +282,19 @@ export type EventWhereInput = {
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   location?: Prisma.StringFilter<"Event"> | string
   eventDate?: Prisma.DateTimeFilter<"Event"> | Date | string
+  endDate?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringFilter<"Event"> | string
   endTime?: Prisma.StringNullableFilter<"Event"> | string | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
+  category?: Prisma.EnumEventCategoryFilter<"Event"> | $Enums.EventCategory
+  city?: Prisma.StringFilter<"Event"> | string
+  venueName?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueAddress?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueMapUrl?: Prisma.StringNullableFilter<"Event"> | string | null
+  bookingWhatsapp?: Prisma.StringNullableFilter<"Event"> | string | null
+  tickets?: Prisma.JsonFilter<"Event">
+  highlights?: Prisma.JsonFilter<"Event">
+  policy?: Prisma.JsonFilter<"Event">
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
@@ -238,9 +306,19 @@ export type EventOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
   eventDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  venueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueMapUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookingWhatsapp?: Prisma.SortOrderInput | Prisma.SortOrder
+  tickets?: Prisma.SortOrder
+  highlights?: Prisma.SortOrder
+  policy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -255,9 +333,19 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   location?: Prisma.StringFilter<"Event"> | string
   eventDate?: Prisma.DateTimeFilter<"Event"> | Date | string
+  endDate?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringFilter<"Event"> | string
   endTime?: Prisma.StringNullableFilter<"Event"> | string | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
+  category?: Prisma.EnumEventCategoryFilter<"Event"> | $Enums.EventCategory
+  city?: Prisma.StringFilter<"Event"> | string
+  venueName?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueAddress?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueMapUrl?: Prisma.StringNullableFilter<"Event"> | string | null
+  bookingWhatsapp?: Prisma.StringNullableFilter<"Event"> | string | null
+  tickets?: Prisma.JsonFilter<"Event">
+  highlights?: Prisma.JsonFilter<"Event">
+  policy?: Prisma.JsonFilter<"Event">
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
@@ -269,9 +357,19 @@ export type EventOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
   eventDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  venueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  venueMapUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookingWhatsapp?: Prisma.SortOrderInput | Prisma.SortOrder
+  tickets?: Prisma.SortOrder
+  highlights?: Prisma.SortOrder
+  policy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -289,9 +387,19 @@ export type EventScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   location?: Prisma.StringWithAggregatesFilter<"Event"> | string
   eventDate?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
+  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringWithAggregatesFilter<"Event"> | string
   endTime?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   image?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  category?: Prisma.EnumEventCategoryWithAggregatesFilter<"Event"> | $Enums.EventCategory
+  city?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  venueName?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  venueAddress?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  venueMapUrl?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  bookingWhatsapp?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  tickets?: Prisma.JsonWithAggregatesFilter<"Event">
+  highlights?: Prisma.JsonWithAggregatesFilter<"Event">
+  policy?: Prisma.JsonWithAggregatesFilter<"Event">
   status?: Prisma.EnumEventStatusWithAggregatesFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
@@ -303,9 +411,19 @@ export type EventCreateInput = {
   description?: string | null
   location: string
   eventDate: Date | string
+  endDate?: Date | string | null
   startTime: string
   endTime?: string | null
   image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.EventStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -317,9 +435,19 @@ export type EventUncheckedCreateInput = {
   description?: string | null
   location: string
   eventDate: Date | string
+  endDate?: Date | string | null
   startTime: string
   endTime?: string | null
   image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.EventStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -331,9 +459,19 @@ export type EventUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
   eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -345,9 +483,19 @@ export type EventUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
   eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,9 +507,19 @@ export type EventCreateManyInput = {
   description?: string | null
   location: string
   eventDate: Date | string
+  endDate?: Date | string | null
   startTime: string
   endTime?: string | null
   image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.EventStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -373,9 +531,19 @@ export type EventUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
   eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -387,9 +555,19 @@ export type EventUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
   eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -401,9 +579,19 @@ export type EventCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   eventDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  venueName?: Prisma.SortOrder
+  venueAddress?: Prisma.SortOrder
+  venueMapUrl?: Prisma.SortOrder
+  bookingWhatsapp?: Prisma.SortOrder
+  tickets?: Prisma.SortOrder
+  highlights?: Prisma.SortOrder
+  policy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -415,9 +603,16 @@ export type EventMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   eventDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  venueName?: Prisma.SortOrder
+  venueAddress?: Prisma.SortOrder
+  venueMapUrl?: Prisma.SortOrder
+  bookingWhatsapp?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -429,9 +624,16 @@ export type EventMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   eventDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  venueName?: Prisma.SortOrder
+  venueAddress?: Prisma.SortOrder
+  venueMapUrl?: Prisma.SortOrder
+  bookingWhatsapp?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -449,6 +651,14 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type EnumEventCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.EventCategory
+}
+
 export type EnumEventStatusFieldUpdateOperationsInput = {
   set?: $Enums.EventStatus
 }
@@ -461,9 +671,19 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   description?: boolean
   location?: boolean
   eventDate?: boolean
+  endDate?: boolean
   startTime?: boolean
   endTime?: boolean
   image?: boolean
+  category?: boolean
+  city?: boolean
+  venueName?: boolean
+  venueAddress?: boolean
+  venueMapUrl?: boolean
+  bookingWhatsapp?: boolean
+  tickets?: boolean
+  highlights?: boolean
+  policy?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -475,9 +695,19 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   location?: boolean
   eventDate?: boolean
+  endDate?: boolean
   startTime?: boolean
   endTime?: boolean
   image?: boolean
+  category?: boolean
+  city?: boolean
+  venueName?: boolean
+  venueAddress?: boolean
+  venueMapUrl?: boolean
+  bookingWhatsapp?: boolean
+  tickets?: boolean
+  highlights?: boolean
+  policy?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -489,9 +719,19 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   location?: boolean
   eventDate?: boolean
+  endDate?: boolean
   startTime?: boolean
   endTime?: boolean
   image?: boolean
+  category?: boolean
+  city?: boolean
+  venueName?: boolean
+  venueAddress?: boolean
+  venueMapUrl?: boolean
+  bookingWhatsapp?: boolean
+  tickets?: boolean
+  highlights?: boolean
+  policy?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -503,15 +743,25 @@ export type EventSelectScalar = {
   description?: boolean
   location?: boolean
   eventDate?: boolean
+  endDate?: boolean
   startTime?: boolean
   endTime?: boolean
   image?: boolean
+  category?: boolean
+  city?: boolean
+  venueName?: boolean
+  venueAddress?: boolean
+  venueMapUrl?: boolean
+  bookingWhatsapp?: boolean
+  tickets?: boolean
+  highlights?: boolean
+  policy?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "eventDate" | "startTime" | "endTime" | "image" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "eventDate" | "endDate" | "startTime" | "endTime" | "image" | "category" | "city" | "venueName" | "venueAddress" | "venueMapUrl" | "bookingWhatsapp" | "tickets" | "highlights" | "policy" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
 
 export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Event"
@@ -522,9 +772,19 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     description: string | null
     location: string
     eventDate: Date
+    endDate: Date | null
     startTime: string
     endTime: string | null
     image: string | null
+    category: $Enums.EventCategory
+    city: string
+    venueName: string | null
+    venueAddress: string | null
+    venueMapUrl: string | null
+    bookingWhatsapp: string | null
+    tickets: runtime.JsonValue
+    highlights: runtime.JsonValue
+    policy: runtime.JsonValue
     status: $Enums.EventStatus
     createdAt: Date
     updatedAt: Date
@@ -956,9 +1216,19 @@ export interface EventFieldRefs {
   readonly description: Prisma.FieldRef<"Event", 'String'>
   readonly location: Prisma.FieldRef<"Event", 'String'>
   readonly eventDate: Prisma.FieldRef<"Event", 'DateTime'>
+  readonly endDate: Prisma.FieldRef<"Event", 'DateTime'>
   readonly startTime: Prisma.FieldRef<"Event", 'String'>
   readonly endTime: Prisma.FieldRef<"Event", 'String'>
   readonly image: Prisma.FieldRef<"Event", 'String'>
+  readonly category: Prisma.FieldRef<"Event", 'EventCategory'>
+  readonly city: Prisma.FieldRef<"Event", 'String'>
+  readonly venueName: Prisma.FieldRef<"Event", 'String'>
+  readonly venueAddress: Prisma.FieldRef<"Event", 'String'>
+  readonly venueMapUrl: Prisma.FieldRef<"Event", 'String'>
+  readonly bookingWhatsapp: Prisma.FieldRef<"Event", 'String'>
+  readonly tickets: Prisma.FieldRef<"Event", 'Json'>
+  readonly highlights: Prisma.FieldRef<"Event", 'Json'>
+  readonly policy: Prisma.FieldRef<"Event", 'Json'>
   readonly status: Prisma.FieldRef<"Event", 'EventStatus'>
   readonly createdAt: Prisma.FieldRef<"Event", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Event", 'DateTime'>

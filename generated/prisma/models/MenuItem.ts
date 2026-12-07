@@ -66,6 +66,7 @@ export type MenuItemCountAggregateOutputType = {
   categoryId: number
   name: number
   description: number
+  translations: number
   price: number
   image: number
   isAvailable: number
@@ -115,6 +116,7 @@ export type MenuItemCountAggregateInputType = {
   categoryId?: true
   name?: true
   description?: true
+  translations?: true
   price?: true
   image?: true
   isAvailable?: true
@@ -215,6 +217,7 @@ export type MenuItemGroupByOutputType = {
   categoryId: string
   name: string
   description: string | null
+  translations: runtime.JsonValue | null
   price: runtime.Decimal
   image: string | null
   isAvailable: boolean
@@ -251,6 +254,7 @@ export type MenuItemWhereInput = {
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuItem">
   price?: Prisma.DecimalFilter<"MenuItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   isAvailable?: Prisma.BoolFilter<"MenuItem"> | boolean
@@ -268,6 +272,7 @@ export type MenuItemOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  translations?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
@@ -288,6 +293,7 @@ export type MenuItemWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuItem">
   price?: Prisma.DecimalFilter<"MenuItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   isAvailable?: Prisma.BoolFilter<"MenuItem"> | boolean
@@ -305,6 +311,7 @@ export type MenuItemOrderByWithAggregationInput = {
   categoryId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  translations?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
@@ -326,6 +333,7 @@ export type MenuItemScalarWhereWithAggregatesInput = {
   categoryId?: Prisma.StringWithAggregatesFilter<"MenuItem"> | string
   name?: Prisma.StringWithAggregatesFilter<"MenuItem"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"MenuItem"> | string | null
+  translations?: Prisma.JsonNullableWithAggregatesFilter<"MenuItem">
   price?: Prisma.DecimalWithAggregatesFilter<"MenuItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.StringNullableWithAggregatesFilter<"MenuItem"> | string | null
   isAvailable?: Prisma.BoolWithAggregatesFilter<"MenuItem"> | boolean
@@ -337,6 +345,7 @@ export type MenuItemCreateInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -354,6 +363,7 @@ export type MenuItemUncheckedCreateInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -367,6 +377,7 @@ export type MenuItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -384,6 +395,7 @@ export type MenuItemUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -399,6 +411,7 @@ export type MenuItemCreateManyInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -410,6 +423,7 @@ export type MenuItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -423,6 +437,7 @@ export type MenuItemUncheckedUpdateManyInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -451,6 +466,7 @@ export type MenuItemCountOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  translations?: Prisma.SortOrder
   price?: Prisma.SortOrder
   image?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
@@ -620,6 +636,7 @@ export type MenuItemCreateWithoutMediaInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -636,6 +653,7 @@ export type MenuItemUncheckedCreateWithoutMediaInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -664,6 +682,7 @@ export type MenuItemUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -680,6 +699,7 @@ export type MenuItemUncheckedUpdateWithoutMediaInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -692,6 +712,7 @@ export type MenuItemCreateWithoutCategoryInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -707,6 +728,7 @@ export type MenuItemUncheckedCreateWithoutCategoryInput = {
   restaurantId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -751,6 +773,7 @@ export type MenuItemScalarWhereInput = {
   categoryId?: Prisma.StringFilter<"MenuItem"> | string
   name?: Prisma.StringFilter<"MenuItem"> | string
   description?: Prisma.StringNullableFilter<"MenuItem"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuItem">
   price?: Prisma.DecimalFilter<"MenuItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.StringNullableFilter<"MenuItem"> | string | null
   isAvailable?: Prisma.BoolFilter<"MenuItem"> | boolean
@@ -762,6 +785,7 @@ export type MenuItemCreateWithoutOrderItemsInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -778,6 +802,7 @@ export type MenuItemUncheckedCreateWithoutOrderItemsInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -806,6 +831,7 @@ export type MenuItemUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -822,6 +848,7 @@ export type MenuItemUncheckedUpdateWithoutOrderItemsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -834,6 +861,7 @@ export type MenuItemCreateWithoutRestaurantInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -849,6 +877,7 @@ export type MenuItemUncheckedCreateWithoutRestaurantInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -889,6 +918,7 @@ export type MenuItemCreateManyCategoryInput = {
   restaurantId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -900,6 +930,7 @@ export type MenuItemUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -915,6 +946,7 @@ export type MenuItemUncheckedUpdateWithoutCategoryInput = {
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -929,6 +961,7 @@ export type MenuItemUncheckedUpdateManyWithoutCategoryInput = {
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -941,6 +974,7 @@ export type MenuItemCreateManyRestaurantInput = {
   categoryId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: string | null
   isAvailable?: boolean
@@ -952,6 +986,7 @@ export type MenuItemUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -967,6 +1002,7 @@ export type MenuItemUncheckedUpdateWithoutRestaurantInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -981,6 +1017,7 @@ export type MenuItemUncheckedUpdateManyWithoutRestaurantInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1034,6 +1071,7 @@ export type MenuItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   categoryId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   price?: boolean
   image?: boolean
   isAvailable?: boolean
@@ -1052,6 +1090,7 @@ export type MenuItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   categoryId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   price?: boolean
   image?: boolean
   isAvailable?: boolean
@@ -1067,6 +1106,7 @@ export type MenuItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   categoryId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   price?: boolean
   image?: boolean
   isAvailable?: boolean
@@ -1082,6 +1122,7 @@ export type MenuItemSelectScalar = {
   categoryId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   price?: boolean
   image?: boolean
   isAvailable?: boolean
@@ -1089,7 +1130,7 @@ export type MenuItemSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MenuItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "categoryId" | "name" | "description" | "price" | "image" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["menuItem"]>
+export type MenuItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "categoryId" | "name" | "description" | "translations" | "price" | "image" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["menuItem"]>
 export type MenuItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   category?: boolean | Prisma.MenuCategoryDefaultArgs<ExtArgs>
@@ -1120,6 +1161,7 @@ export type $MenuItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     categoryId: string
     name: string
     description: string | null
+    translations: runtime.JsonValue | null
     price: runtime.Decimal
     image: string | null
     isAvailable: boolean
@@ -1557,6 +1599,7 @@ export interface MenuItemFieldRefs {
   readonly categoryId: Prisma.FieldRef<"MenuItem", 'String'>
   readonly name: Prisma.FieldRef<"MenuItem", 'String'>
   readonly description: Prisma.FieldRef<"MenuItem", 'String'>
+  readonly translations: Prisma.FieldRef<"MenuItem", 'Json'>
   readonly price: Prisma.FieldRef<"MenuItem", 'Decimal'>
   readonly image: Prisma.FieldRef<"MenuItem", 'String'>
   readonly isAvailable: Prisma.FieldRef<"MenuItem", 'Boolean'>

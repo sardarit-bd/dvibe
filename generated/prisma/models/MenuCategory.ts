@@ -61,6 +61,7 @@ export type MenuCategoryCountAggregateOutputType = {
   restaurantId: number
   name: number
   description: number
+  translations: number
   sortOrder: number
   isActive: number
   createdAt: number
@@ -104,6 +105,7 @@ export type MenuCategoryCountAggregateInputType = {
   restaurantId?: true
   name?: true
   description?: true
+  translations?: true
   sortOrder?: true
   isActive?: true
   createdAt?: true
@@ -202,6 +204,7 @@ export type MenuCategoryGroupByOutputType = {
   restaurantId: string
   name: string
   description: string | null
+  translations: runtime.JsonValue | null
   sortOrder: number
   isActive: boolean
   createdAt: Date
@@ -236,6 +239,7 @@ export type MenuCategoryWhereInput = {
   restaurantId?: Prisma.StringFilter<"MenuCategory"> | string
   name?: Prisma.StringFilter<"MenuCategory"> | string
   description?: Prisma.StringNullableFilter<"MenuCategory"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuCategory">
   sortOrder?: Prisma.IntFilter<"MenuCategory"> | number
   isActive?: Prisma.BoolFilter<"MenuCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MenuCategory"> | Date | string
@@ -249,6 +253,7 @@ export type MenuCategoryOrderByWithRelationInput = {
   restaurantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  translations?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -266,6 +271,7 @@ export type MenuCategoryWhereUniqueInput = Prisma.AtLeast<{
   restaurantId?: Prisma.StringFilter<"MenuCategory"> | string
   name?: Prisma.StringFilter<"MenuCategory"> | string
   description?: Prisma.StringNullableFilter<"MenuCategory"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuCategory">
   sortOrder?: Prisma.IntFilter<"MenuCategory"> | number
   isActive?: Prisma.BoolFilter<"MenuCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MenuCategory"> | Date | string
@@ -279,6 +285,7 @@ export type MenuCategoryOrderByWithAggregationInput = {
   restaurantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  translations?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -298,6 +305,7 @@ export type MenuCategoryScalarWhereWithAggregatesInput = {
   restaurantId?: Prisma.StringWithAggregatesFilter<"MenuCategory"> | string
   name?: Prisma.StringWithAggregatesFilter<"MenuCategory"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"MenuCategory"> | string | null
+  translations?: Prisma.JsonNullableWithAggregatesFilter<"MenuCategory">
   sortOrder?: Prisma.IntWithAggregatesFilter<"MenuCategory"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"MenuCategory"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MenuCategory"> | Date | string
@@ -308,6 +316,7 @@ export type MenuCategoryCreateInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -321,6 +330,7 @@ export type MenuCategoryUncheckedCreateInput = {
   restaurantId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -332,6 +342,7 @@ export type MenuCategoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -345,6 +356,7 @@ export type MenuCategoryUncheckedUpdateInput = {
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -357,6 +369,7 @@ export type MenuCategoryCreateManyInput = {
   restaurantId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -367,6 +380,7 @@ export type MenuCategoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -378,6 +392,7 @@ export type MenuCategoryUncheckedUpdateManyInput = {
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -394,6 +409,7 @@ export type MenuCategoryCountOrderByAggregateInput = {
   restaurantId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  translations?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -505,6 +521,7 @@ export type MenuCategoryCreateWithoutItemsInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -517,6 +534,7 @@ export type MenuCategoryUncheckedCreateWithoutItemsInput = {
   restaurantId: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -543,6 +561,7 @@ export type MenuCategoryUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -555,6 +574,7 @@ export type MenuCategoryUncheckedUpdateWithoutItemsInput = {
   restaurantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -565,6 +585,7 @@ export type MenuCategoryCreateWithoutRestaurantInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -576,6 +597,7 @@ export type MenuCategoryUncheckedCreateWithoutRestaurantInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -617,6 +639,7 @@ export type MenuCategoryScalarWhereInput = {
   restaurantId?: Prisma.StringFilter<"MenuCategory"> | string
   name?: Prisma.StringFilter<"MenuCategory"> | string
   description?: Prisma.StringNullableFilter<"MenuCategory"> | string | null
+  translations?: Prisma.JsonNullableFilter<"MenuCategory">
   sortOrder?: Prisma.IntFilter<"MenuCategory"> | number
   isActive?: Prisma.BoolFilter<"MenuCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MenuCategory"> | Date | string
@@ -627,6 +650,7 @@ export type MenuCategoryCreateManyRestaurantInput = {
   id?: string
   name: string
   description?: string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -637,6 +661,7 @@ export type MenuCategoryUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -648,6 +673,7 @@ export type MenuCategoryUncheckedUpdateWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -659,6 +685,7 @@ export type MenuCategoryUncheckedUpdateManyWithoutRestaurantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  translations?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -701,6 +728,7 @@ export type MenuCategorySelect<ExtArgs extends runtime.Types.Extensions.Internal
   restaurantId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -715,6 +743,7 @@ export type MenuCategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   restaurantId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -727,6 +756,7 @@ export type MenuCategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   restaurantId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -739,13 +769,14 @@ export type MenuCategorySelectScalar = {
   restaurantId?: boolean
   name?: boolean
   description?: boolean
+  translations?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MenuCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "description" | "sortOrder" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["menuCategory"]>
+export type MenuCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "name" | "description" | "translations" | "sortOrder" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["menuCategory"]>
 export type MenuCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   restaurant?: boolean | Prisma.RestaurantDefaultArgs<ExtArgs>
   items?: boolean | Prisma.MenuCategory$itemsArgs<ExtArgs>
@@ -769,6 +800,7 @@ export type $MenuCategoryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     restaurantId: string
     name: string
     description: string | null
+    translations: runtime.JsonValue | null
     sortOrder: number
     isActive: boolean
     createdAt: Date
@@ -1202,6 +1234,7 @@ export interface MenuCategoryFieldRefs {
   readonly restaurantId: Prisma.FieldRef<"MenuCategory", 'String'>
   readonly name: Prisma.FieldRef<"MenuCategory", 'String'>
   readonly description: Prisma.FieldRef<"MenuCategory", 'String'>
+  readonly translations: Prisma.FieldRef<"MenuCategory", 'Json'>
   readonly sortOrder: Prisma.FieldRef<"MenuCategory", 'Int'>
   readonly isActive: Prisma.FieldRef<"MenuCategory", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"MenuCategory", 'DateTime'>

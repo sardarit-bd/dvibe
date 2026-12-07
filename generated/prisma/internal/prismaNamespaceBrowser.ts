@@ -63,6 +63,7 @@ export const ModelName = {
   OrderItem: 'OrderItem',
   Reservation: 'Reservation',
   Restaurant: 'Restaurant',
+  SunsetSpot: 'SunsetSpot',
   Driver: 'Driver',
   TaxiRequest: 'TaxiRequest',
   User: 'User'
@@ -90,9 +91,19 @@ export const EventScalarFieldEnum = {
   description: 'description',
   location: 'location',
   eventDate: 'eventDate',
+  endDate: 'endDate',
   startTime: 'startTime',
   endTime: 'endTime',
   image: 'image',
+  category: 'category',
+  city: 'city',
+  venueName: 'venueName',
+  venueAddress: 'venueAddress',
+  venueMapUrl: 'venueMapUrl',
+  bookingWhatsapp: 'bookingWhatsapp',
+  tickets: 'tickets',
+  highlights: 'highlights',
+  policy: 'policy',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -171,6 +182,7 @@ export const MenuCategoryScalarFieldEnum = {
   restaurantId: 'restaurantId',
   name: 'name',
   description: 'description',
+  translations: 'translations',
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -186,6 +198,7 @@ export const MenuItemScalarFieldEnum = {
   categoryId: 'categoryId',
   name: 'name',
   description: 'description',
+  translations: 'translations',
   price: 'price',
   image: 'image',
   isAvailable: 'isAvailable',
@@ -268,6 +281,23 @@ export const RestaurantScalarFieldEnum = {
 export type RestaurantScalarFieldEnum = (typeof RestaurantScalarFieldEnum)[keyof typeof RestaurantScalarFieldEnum]
 
 
+export const SunsetSpotScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  location: 'location',
+  bestTime: 'bestTime',
+  image: 'image',
+  mapUrl: 'mapUrl',
+  status: 'status',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SunsetSpotScalarFieldEnum = (typeof SunsetSpotScalarFieldEnum)[keyof typeof SunsetSpotScalarFieldEnum]
+
+
 export const DriverScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -321,6 +351,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
@@ -337,14 +374,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -352,4 +381,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

@@ -159,6 +159,7 @@ app.use("/api/admin/translations", adminTranslationRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/admin/events", adminEventRoutes);
 app.use("/api/sunset-spots", sunsetRoutes);
+app.use("/api/admin/sunset-spots", adminSunsetRoutes);
 app.use("/api/admin/stats", statsRoutes);
 app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/uploads", uploadRoutes);

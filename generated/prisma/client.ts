@@ -102,6 +102,11 @@ export type Reservation = Prisma.ReservationModel
  */
 export type Restaurant = Prisma.RestaurantModel
 /**
+ * Model SunsetSpot
+ * 
+ */
+export type SunsetSpot = Prisma.SunsetSpotModel
+/**
  * Model Driver
  * 
  */

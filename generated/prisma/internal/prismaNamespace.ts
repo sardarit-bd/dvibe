@@ -409,6 +409,7 @@ export const ModelName = {
   OrderItem: 'OrderItem',
   Reservation: 'Reservation',
   Restaurant: 'Restaurant',
+  SunsetSpot: 'SunsetSpot',
   Driver: 'Driver',
   TaxiRequest: 'TaxiRequest',
   User: 'User'
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "event" | "vibe" | "language" | "translation" | "media" | "restaurantPhoto" | "menuCategory" | "menuItem" | "order" | "orderItem" | "reservation" | "restaurant" | "driver" | "taxiRequest" | "user"
+    modelProps: "event" | "vibe" | "language" | "translation" | "media" | "restaurantPhoto" | "menuCategory" | "menuItem" | "order" | "orderItem" | "reservation" | "restaurant" | "sunsetSpot" | "driver" | "taxiRequest" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1319,6 +1320,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SunsetSpot: {
+      payload: Prisma.$SunsetSpotPayload<ExtArgs>
+      fields: Prisma.SunsetSpotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SunsetSpotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SunsetSpotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        findFirst: {
+          args: Prisma.SunsetSpotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SunsetSpotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        findMany: {
+          args: Prisma.SunsetSpotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>[]
+        }
+        create: {
+          args: Prisma.SunsetSpotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        createMany: {
+          args: Prisma.SunsetSpotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SunsetSpotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>[]
+        }
+        delete: {
+          args: Prisma.SunsetSpotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        update: {
+          args: Prisma.SunsetSpotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        deleteMany: {
+          args: Prisma.SunsetSpotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SunsetSpotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SunsetSpotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>[]
+        }
+        upsert: {
+          args: Prisma.SunsetSpotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SunsetSpotPayload>
+        }
+        aggregate: {
+          args: Prisma.SunsetSpotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSunsetSpot>
+        }
+        groupBy: {
+          args: Prisma.SunsetSpotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SunsetSpotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SunsetSpotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SunsetSpotCountAggregateOutputType> | number
+        }
+      }
+    }
     Driver: {
       payload: Prisma.$DriverPayload<ExtArgs>
       fields: Prisma.DriverFieldRefs
@@ -1586,9 +1661,19 @@ export const EventScalarFieldEnum = {
   description: 'description',
   location: 'location',
   eventDate: 'eventDate',
+  endDate: 'endDate',
   startTime: 'startTime',
   endTime: 'endTime',
   image: 'image',
+  category: 'category',
+  city: 'city',
+  venueName: 'venueName',
+  venueAddress: 'venueAddress',
+  venueMapUrl: 'venueMapUrl',
+  bookingWhatsapp: 'bookingWhatsapp',
+  tickets: 'tickets',
+  highlights: 'highlights',
+  policy: 'policy',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1667,6 +1752,7 @@ export const MenuCategoryScalarFieldEnum = {
   restaurantId: 'restaurantId',
   name: 'name',
   description: 'description',
+  translations: 'translations',
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -1682,6 +1768,7 @@ export const MenuItemScalarFieldEnum = {
   categoryId: 'categoryId',
   name: 'name',
   description: 'description',
+  translations: 'translations',
   price: 'price',
   image: 'image',
   isAvailable: 'isAvailable',
@@ -1764,6 +1851,23 @@ export const RestaurantScalarFieldEnum = {
 export type RestaurantScalarFieldEnum = (typeof RestaurantScalarFieldEnum)[keyof typeof RestaurantScalarFieldEnum]
 
 
+export const SunsetSpotScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  location: 'location',
+  bestTime: 'bestTime',
+  image: 'image',
+  mapUrl: 'mapUrl',
+  status: 'status',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SunsetSpotScalarFieldEnum = (typeof SunsetSpotScalarFieldEnum)[keyof typeof SunsetSpotScalarFieldEnum]
+
+
 export const DriverScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1817,6 +1921,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
@@ -1833,14 +1944,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1848,6 +1951,14 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1881,6 +1992,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EventCategory'
+ */
+export type EnumEventCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'EventCategory[]'
+ */
+export type ListEnumEventCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2018,20 +2157,6 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
  * Reference to a field of type 'RestaurantStatus'
  */
 export type EnumRestaurantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RestaurantStatus'>
@@ -2042,6 +2167,20 @@ export type EnumRestaurantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'RestaurantStatus[]'
  */
 export type ListEnumRestaurantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RestaurantStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SunsetSpotStatus'
+ */
+export type EnumSunsetSpotStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SunsetSpotStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SunsetSpotStatus[]'
+ */
+export type ListEnumSunsetSpotStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SunsetSpotStatus[]'>
     
 
 
@@ -2235,6 +2374,7 @@ export type GlobalOmitConfig = {
   orderItem?: Prisma.OrderItemOmit
   reservation?: Prisma.ReservationOmit
   restaurant?: Prisma.RestaurantOmit
+  sunsetSpot?: Prisma.SunsetSpotOmit
   driver?: Prisma.DriverOmit
   taxiRequest?: Prisma.TaxiRequestOmit
   user?: Prisma.UserOmit

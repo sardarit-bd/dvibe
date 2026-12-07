@@ -18,6 +18,15 @@ export const EventStatus = {
 export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
 
 
+export const EventCategory = {
+  LIVE_MUSIC: 'LIVE_MUSIC',
+  EVENTS: 'EVENTS',
+  NIGHTLIFE: 'NIGHTLIFE'
+} as const
+
+export type EventCategory = (typeof EventCategory)[keyof typeof EventCategory]
+
+
 export const VibeStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED'
@@ -75,6 +84,14 @@ export const RestaurantStatus = {
 export type RestaurantStatus = (typeof RestaurantStatus)[keyof typeof RestaurantStatus]
 
 
+export const SunsetSpotStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+} as const
+
+export type SunsetSpotStatus = (typeof SunsetSpotStatus)[keyof typeof SunsetSpotStatus]
+
+
 export const TaxiRequestStatus = {
   PENDING: 'PENDING',
   ACCEPTED: 'ACCEPTED',
@@ -88,7 +105,9 @@ export type TaxiRequestStatus = (typeof TaxiRequestStatus)[keyof typeof TaxiRequ
 
 export const UserRole = {
   user: 'user',
-  solver: 'solver'
+  solver: 'solver',
+  RESTAURANT_OWNER: 'RESTAURANT_OWNER',
+  ADMIN: 'ADMIN'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
