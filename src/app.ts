@@ -41,6 +41,7 @@ import statsRoutes from "./modules/stats/statsRoutes.js";
 import uploadRoutes from "./modules/upload/uploadRoutes.js";
 import vibeRoutes from "./modules/vibe/vibeRoutes.js";
 import { getUploadDir } from "./modules/media/mediaStorage.js";
+import adminUserRoutes from "./modules/user/userRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -159,6 +160,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/admin/events", adminEventRoutes);
 app.use("/api/sunset-spots", sunsetRoutes);
 app.use("/api/admin/stats", statsRoutes);
+app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/uploads", uploadRoutes);
 app.use("/api/vibes", vibeRoutes);
 app.use(errorHandler);
