@@ -7,8 +7,15 @@ import type {
   UpdateEventInput,
 } from "./eventTypes.js";
 
-// Server date (UTC) at midnight, matching how @db.Date values are read.
-const today = (): Date => new Date(new Date().toISOString().slice(0, 10));
+const CAPE_VERDE_TIME_ZONE = "Atlantic/Cape_Verde";
+
+// Cape Verde calendar day at midnight UTC, matching how @db.Date values are read.
+export  const today = (): Date =>
+  new Date(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: CAPE_VERDE_TIME_ZONE,
+    }).format(new Date()),
+  );
 
 const assertDateRange = (
   eventDate: string,
