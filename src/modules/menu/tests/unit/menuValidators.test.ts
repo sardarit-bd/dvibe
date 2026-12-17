@@ -147,3 +147,46 @@ describe("updateAvailabilitySchema", () => {
     ).rejects.toMatchObject({ errors: ["isAvailable is required"] });
   });
 });
+
+
+describe("translations", () => {
+  const item = { categoryId: "c1", name: "Soup", price: 5.5 };
+
+  it("accepts language entries with name and description", async () => {
+    const translations = { pt: { name: "Sopa", description: "Quente" } };
+
+    await expect(
+      createItemSchema.validate({ ...item, translations }, options),
+    ).resolves.toMatchObject({ translations });
+  });
+
+  it("accepts null to clear translations", async () => {
+    await expect(
+      updateCategorySchema.validate({ translations: null }, options),
+    ).resolves.toMatchObject({ translations: null });
+  });
+
+  it("rejects an invalid language code", async () => {
+    await expect(
+      createCategorySchema.validate(
+        { name: "A", translations: { english: { name: "A" } } },
+        options,
+      ),
+    ).rejects.toBeDefined();
+  });
+
+  it("rejects unknown keys and non-string values", async () => {
+    await expect(
+      createCategorySchema.validate(
+        { name: "A", translations: { pt: { title: "A" } } },
+        options,
+      ),
+    ).rejects.toBeDefined();
+    await expect(
+      createCategorySchema.validate(
+        { name: "A", translations: { pt: { name: 5 } } },
+        options,
+      ),
+    ).rejects.toBeDefined();
+  });
+});

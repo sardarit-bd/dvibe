@@ -15,6 +15,10 @@ export interface PublicRestaurant {
   email: string | null;
   openingHours: unknown;
   coverImage: string | null;
+  logo: string | null;
+  takeawayEnabled: boolean;
+  priceLevel: number | null;
+  categories: string[];
   status: RestaurantStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -35,6 +39,10 @@ export interface CreateRestaurantInput {
   email?: string | null;
   openingHours?: OpeningHours | null;
   coverImage?: string | null;
+  logo?: string | null;
+  takeawayEnabled?: boolean;
+  priceLevel?: number | null;
+  categories?: string[];
 }
 
 export interface UpdateRestaurantInput {
@@ -48,6 +56,10 @@ export interface UpdateRestaurantInput {
   email?: string | null;
   openingHours?: OpeningHours | null;
   coverImage?: string | null;
+  logo?: string | null;
+  takeawayEnabled?: boolean;
+  priceLevel?: number | null;
+  categories?: string[];
 }
 
 export interface CreateRestaurantData extends CreateRestaurantInput {

@@ -256,3 +256,34 @@ export const updateOrderStatus = async (
 
   return orderRepository.updateOrderStatus(id, data.status);
 };
+
+/* ---------- sales ---------- */
+
+export const SALES_PERIODS = ["today", "week", "month", "year"] as const;
+
+export type SalesPeriod = (typeof SALES_PERIODS)[number];
+
+const CAPE_VERDE_OFFSET_MS = 60 * 60 * 1000;
+
+const getPeriodStart = (period: SalesPeriod): Date => {
+  const now = new Date(Date.now() - CAPE_VERDE_OFFSET_MS);
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth();
+  const day = now.getUTCDate();
+  const daysSinceMonday = (now.getUTCDay() + 6) % 7;
+
+  const starts: Record<SalesPeriod, number> = {
+    today: Date.UTC(year, month, day),
+    week: Date.UTC(year, month, day - daysSinceMonday),
+    month: Date.UTC(year, month, 1),
+    year: Date.UTC(year, 0, 1),
+  };
+
+  return new Date(starts[period] + CAPE_VERDE_OFFSET_MS);
+};
+
+export const getSalesSummary = async (ownerId: string, period: SalesPeriod) => {
+  const restaurantId = await getOwnerRestaurantId(ownerId);
+
+  return orderRepository.findSalesSummary(restaurantId, getPeriodStart(period));
+};

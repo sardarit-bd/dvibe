@@ -49,7 +49,10 @@ describe("Events API", () => {
         expect.objectContaining({
           where: {
             status: publicStatuses,
-            eventDate: { gte: expect.any(Date) },
+            OR: [
+              { eventDate: { gte: expect.any(Date) } },
+              { endDate: { gte: expect.any(Date) } },
+            ],
           },
           skip: 0,
           take: 20,

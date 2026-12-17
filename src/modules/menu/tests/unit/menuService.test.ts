@@ -9,6 +9,7 @@ const repo = {
   findOwnerRestaurantId: mockFn(),
   findVisibleCategories: mockFn(),
   findVisibleMenu: mockFn(),
+  findPartnerMenu: mockFn(),
   findCategoryById: mockFn(),
   findCategoryByName: mockFn(),
   createCategory: mockFn(),
@@ -72,6 +73,7 @@ describe("menuService", () => {
       repo.findOwnerRestaurantId.mockResolvedValue(null);
 
       const calls = [
+        service.getPartnerMenu("u1"),
         service.createCategory("u1", { name: "A" }),
         service.updateCategory("u1", "c1", { name: "A" }),
         service.deleteCategory("u1", "c1"),
@@ -87,6 +89,18 @@ describe("menuService", () => {
           message: "Restaurant not found",
         });
       }
+    });
+  });
+
+  describe("getPartnerMenu", () => {
+    it("returns the full menu of the owner's restaurant", async () => {
+      withRestaurant();
+      repo.findPartnerMenu.mockResolvedValue([{ id: "c1", items: [] }]);
+
+      await expect(service.getPartnerMenu("u1")).resolves.toEqual([
+        { id: "c1", items: [] },
+      ]);
+      expect(repo.findPartnerMenu).toHaveBeenCalledWith("r1");
     });
   });
 
@@ -110,6 +124,23 @@ describe("menuService", () => {
 
       expect(repo.createCategory).toHaveBeenCalledWith({
         name: "Starters",
+        restaurantId: "r1",
+      });
+    });
+
+    it("passes translations through to the repository", async () => {
+      withRestaurant();
+      repo.findCategoryByName.mockResolvedValue(null);
+      repo.createCategory.mockResolvedValue({ id: "c1" });
+
+      await service.createCategory("u1", {
+        name: "Starters",
+        translations: { pt: { name: "Entradas" } },
+      });
+
+      expect(repo.createCategory).toHaveBeenCalledWith({
+        name: "Starters",
+        translations: { pt: { name: "Entradas" } },
         restaurantId: "r1",
       });
     });

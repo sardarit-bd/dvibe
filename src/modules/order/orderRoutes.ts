@@ -127,6 +127,32 @@ partnerRouter.get("/", orderController.listPartnerOrders);
 
 /**
  * @openapi
+ * /api/partner/orders/summary:
+ *   get:
+ *     tags: [Partner Orders]
+ *     summary: Get sales summary
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: period
+ *         schema:
+ *           type: string
+ *           enum: [today, week, month, year]
+ *     responses:
+ *       200:
+ *         description: Sales summary fetched successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Restaurant not found
+ */
+partnerRouter.get("/summary", orderController.getSalesSummary);
+
+/**
+ * @openapi
  * /api/partner/orders/{id}:
  *   get:
  *     tags: [Partner Orders]

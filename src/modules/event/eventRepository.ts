@@ -61,7 +61,14 @@ export const findPublicEvents = async (
   const rows = await db.event.findMany({
     where: {
       status: { in: PUBLIC_STATUSES },
-      ...(options.from ? { eventDate: { gte: options.from } } : {}),
+      ...(options.from
+        ? {
+            OR: [
+              { eventDate: { gte: options.from } },
+              { endDate: { gte: options.from } },
+            ],
+          }
+        : {}),
     },
     orderBy: [
       { eventDate: "asc" },

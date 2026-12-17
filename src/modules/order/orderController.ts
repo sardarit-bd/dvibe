@@ -103,3 +103,19 @@ export const updateOrderStatus = async (
     next(error);
   }
 };
+
+export const getSalesSummary = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    const period =
+      orderService.SALES_PERIODS.find((value) => value === req.query.period) ??
+      "today";
+    const summary = await orderService.getSalesSummary(ownerId(req), period);
+    sendResponse(res, 200, true, "Sales summary fetched successfully", summary);
+  } catch (error) {
+    next(error);
+  }
+};

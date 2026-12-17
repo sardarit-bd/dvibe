@@ -178,3 +178,49 @@ export const updateOrderStatus = async (
     }),
   );
 };
+
+
+
+/* ---------- sales ---------- */
+
+export const findSalesSummary = async (restaurantId: string, since: Date) => {
+  const where = {
+    restaurantId,
+    status: "COMPLETED" as const,
+    updatedAt: { gte: since },
+  };
+
+  const [totals, sales] = await Promise.all([
+    db.order.aggregate({
+      where,
+      _count: true,
+      _sum: { total: true },
+      _avg: { total: true },
+      _max: { total: true },
+    }),
+    db.order.findMany({
+      where,
+      select: {
+        id: true,
+        orderNumber: true,
+        total: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      orderBy: { updatedAt: "desc" },
+      take: 10,
+    }),
+  ]);
+
+  return {
+    orderCount: totals._count,
+    revenue: totals._sum.total?.toString() ?? "0",
+    average: totals._avg.total?.toString() ?? "0",
+    largest: totals._max.total?.toString() ?? "0",
+    sales: sales.map(({ total, updatedAt, ...sale }) => ({
+      ...sale,
+      total: total.toString(),
+      completedAt: updatedAt,
+    })),
+  };
+};

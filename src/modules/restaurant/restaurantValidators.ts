@@ -58,7 +58,35 @@ const openingHoursField = yup
         !Array.isArray(value) &&
         Object.values(value).every((v) => typeof v === "string")),
   );
+const RESTAURANT_CATEGORIES = [
+  "seafood",
+  "grilled",
+  "cachupa",
+  "localCuisine",
+  "international",
+  "petiscos",
+  "pizza",
+  "desserts",
+  "vegetarian",
+  "bar",
+  "cafe",
+  "fastFood",
+  "drinks",
+  "noStress",
+  "capeVerdeanNight",
+  "liveMusic",
+  "cocktails",
+  "seaView",
+];
 
+const profileFields = {
+  logo: yup.string().nullable(),
+  takeawayEnabled: yup.boolean(),
+  priceLevel: yup.number().integer().min(1).max(4).nullable(),
+  categories: yup
+    .array()
+    .of(yup.string().oneOf(RESTAURANT_CATEGORIES).required()),
+};
 export const createRestaurantSchema = yup.object({
   name: yup.string().trim().required("Name is required"),
   description: yup.string().nullable(),
@@ -78,6 +106,7 @@ export const createRestaurantSchema = yup.object({
   email: yup.string().email("Invalid email format").nullable(),
   openingHours: openingHoursField,
   coverImage: yup.string().nullable(),
+  ...profileFields,
 });
 
 export const updateRestaurantSchema = yup
