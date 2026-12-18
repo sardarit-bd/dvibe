@@ -32,4 +32,6 @@ model Restaurant {
   takeawayEnabled Boolean           @default(true)
   priceLevel      Int?
   categories      String[]          @default([])
+  events          Event[]
+  reviews         Review[]
 }

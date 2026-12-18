@@ -23,6 +23,8 @@ enum VibeCategory {
 
 model Event {
   id              String        @id @default(uuid())
+  restaurantId    String?
+  restaurant      Restaurant?   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   title           String
   description     String?
   location        String
@@ -30,6 +32,7 @@ model Event {
   endDate         DateTime?     @db.Date
   startTime       String
   endTime         String?
+  capacity        Int?
   image           String?
   category        EventCategory @default(EVENTS)
   city            String        @default("mindelo")
@@ -45,6 +48,7 @@ model Event {
   updatedAt       DateTime      @updatedAt
 
   @@index([status, eventDate])
+  @@index([restaurantId])
 }
 
 model Vibe {

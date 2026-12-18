@@ -33,6 +33,7 @@ import languageRoutes, {
 } from "./modules/language/languageRoutes.js";
 import eventRoutes, {
   adminEventRouter as adminEventRoutes,
+  partnerEventRouter as partnerEventRoutes,
 } from "./modules/event/eventRoutes.js";
 import sunsetRoutes, {
   adminSunsetRouter as adminSunsetRoutes,
@@ -42,6 +43,9 @@ import uploadRoutes from "./modules/upload/uploadRoutes.js";
 import vibeRoutes from "./modules/vibe/vibeRoutes.js";
 import { getUploadDir } from "./modules/media/mediaStorage.js";
 import adminUserRoutes from "./modules/user/userRoutes.js";
+import reviewRoutes, {
+  partnerRouter as partnerReviewRoutes,
+} from "./modules/review/reviewRoutes.js";
 const app: Application = express();
 app.use(httpLogger);
 app.use(
@@ -141,14 +145,17 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/restaurants", menuPublicRoutes);
+app.use("/api/restaurants", reviewRoutes);
 app.use("/api/media", mediaRoutes);
 app.use("/api/partner/restaurant/photos", partnerPhotoRoutes);
 app.use("/api/partner/restaurant", partnerRestaurantRoutes);
+app.use("/api/partner/events", partnerEventRoutes);
 app.use("/api/partner/menu", partnerMenuRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/partner/orders", partnerOrderRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/partner/reservations", partnerReservationRoutes);
+app.use("/api/partner/reviews", partnerReviewRoutes);
 app.use("/api/drivers", driverRoutes);
 app.use("/api/taxi-requests", taxiRequestRoutes);
 app.use("/api/partner/taxi-requests", partnerTaxiRequestRoutes);
