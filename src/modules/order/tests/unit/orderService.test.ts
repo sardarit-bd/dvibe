@@ -40,6 +40,8 @@ const makeOrder = (status: OrderStatus): OrderWithItems => ({
   createdAt: new Date(),
   updatedAt: new Date(),
   items: [],
+  deliveryAddress: null,
+  paymentMethod: "CASH",
 });
 
 const baseInput: CreateOrderInput = {
@@ -214,9 +216,9 @@ describe("orderService", () => {
     it("gives up after three unique violations", async () => {
       mockRepo.createOrder.mockRejectedValue({ code: "P2002" });
 
-      await expect(
-        orderService.createOrder(null, baseInput),
-      ).rejects.toEqual({ code: "P2002" });
+      await expect(orderService.createOrder(null, baseInput)).rejects.toEqual({
+        code: "P2002",
+      });
       expect(mockRepo.createOrder).toHaveBeenCalledTimes(3);
     });
 
@@ -265,7 +267,9 @@ describe("orderService", () => {
       const result = await orderService.getOrderWhatsApp("o1");
 
       expect(result.whatsappNumber).toBe("8801700000000");
-      expect(result.message).toContain("New takeaway order ORD-20261116-ABC123");
+      expect(result.message).toContain(
+        "New takeaway order ORD-20261116-ABC123",
+      );
       expect(result.message).toContain("- 2 x Tomato Soup (11.00)");
       expect(result.message).toContain("Total: 11.00");
       expect(result.message).toContain("Notes: No onions");
