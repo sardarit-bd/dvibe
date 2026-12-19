@@ -7,7 +7,13 @@ export const ORDER_STATUSES = [
   "REJECTED",
   "CANCELLED",
 ] as const;
+export const ORDER_TYPES = ["TAKEAWAY", "DELIVERY"] as const;
 
+export type OrderType = (typeof ORDER_TYPES)[number];
+
+export const PAYMENT_METHODS = ["CASH"] as const;
+
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export interface OrderItem {
@@ -27,7 +33,9 @@ export interface Order {
   customerName: string;
   customerPhone: string;
   orderNumber: string;
-  orderType: "TAKEAWAY";
+  orderType: OrderType;
+  deliveryAddress: string | null;
+  paymentMethod: PaymentMethod;
   subtotal: string;
   total: string;
   notes: string | null;
@@ -50,6 +58,9 @@ export interface CreateOrderInput {
   customerName: string;
   customerPhone: string;
   notes?: string | null;
+  orderType?: OrderType;
+  deliveryAddress?: string | null;
+  paymentMethod?: PaymentMethod;
   items: CreateOrderItemInput[];
 }
 
@@ -94,6 +105,9 @@ export interface CreateOrderData {
   customerPhone: string;
   orderNumber: string;
   notes: string | null;
+  orderType: OrderType;
+  deliveryAddress: string | null;
+  paymentMethod: PaymentMethod;
   subtotal: string;
   total: string;
   items: CreateOrderItemData[];
@@ -104,6 +118,9 @@ export interface OrderWhatsAppSource {
   customerName: string;
   total: string;
   notes: string | null;
+  orderType: OrderType;
+  deliveryAddress: string | null;
+  paymentMethod: PaymentMethod;
   items: { itemName: string; quantity: number; totalPrice: string }[];
   restaurant: { name: string; whatsappNumber: string | null };
 }
