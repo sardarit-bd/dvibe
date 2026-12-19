@@ -31,6 +31,7 @@ export const getEvents = async (
 ): Promise<EventInfo[]> => {
   return eventRepository.findPublicEvents({
     from: query.upcoming ? today() : undefined,
+    restaurantId: query.restaurantId,
     limit: query.limit,
     offset: query.offset,
   });

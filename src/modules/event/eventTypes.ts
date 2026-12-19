@@ -37,6 +37,8 @@ export interface EventInfo {
   highlights: EventHighlight[];
   policy: EventPolicyTerm[];
   status: EventStatus;
+  restaurantId: string | null;
+  capacity: number | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -45,12 +47,14 @@ export interface ListEventsQuery {
   upcoming: boolean;
   limit: number;
   offset: number;
+  restaurantId?: string;
 }
 
 export interface FindEventsOptions {
   from?: Date | undefined;
   limit: number;
   offset: number;
+  restaurantId?: string;
 }
 
 export type UpdateEventInput = Partial<
@@ -59,3 +63,20 @@ export type UpdateEventInput = Partial<
 
 export type CreateEventInput = UpdateEventInput &
   Pick<EventInfo, "title" | "location" | "eventDate" | "startTime">;
+export type PartnerEventStatus = Extract<EventStatus, "DRAFT" | "PUBLISHED">;
+
+export type PartnerEventUpdate = Partial<
+  Pick<
+    EventInfo,
+    | "title"
+    | "description"
+    | "eventDate"
+    | "startTime"
+    | "endTime"
+    | "image"
+    | "capacity"
+  >
+> & { status?: PartnerEventStatus };
+
+export type PartnerEventCreate = PartnerEventUpdate &
+  Pick<EventInfo, "title" | "eventDate" | "startTime">;

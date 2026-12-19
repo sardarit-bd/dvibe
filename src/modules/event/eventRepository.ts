@@ -61,6 +61,7 @@ export const findPublicEvents = async (
   const rows = await db.event.findMany({
     where: {
       status: { in: PUBLIC_STATUSES },
+      ...(options.restaurantId ? { restaurantId: options.restaurantId } : {}),
       ...(options.from
         ? {
             OR: [
@@ -70,11 +71,7 @@ export const findPublicEvents = async (
           }
         : {}),
     },
-    orderBy: [
-      { eventDate: "asc" },
-      { startTime: "asc" },
-      { createdAt: "asc" },
-    ],
+    orderBy: [{ eventDate: "asc" }, { startTime: "asc" }, { createdAt: "asc" }],
     skip: options.offset,
     take: options.limit,
   });
@@ -110,7 +107,25 @@ export const findEventById = async (id: string): Promise<EventInfo | null> => {
 
   return row ? toEvent(row) : null;
 };
+export const findEventsByRestaurantId = async (
+  restaurantId: string,
+): Promise<EventInfo[]> => {
+  const rows = await db.event.findMany({
+    where: { restaurantId },
+    orderBy: [{ eventDate: "desc" }, { startTime: "desc" }],
+  });
 
+  return rows.map(toEvent);
+};
+
+export const findEventByIdAndRestaurantId = async (
+  id: string,
+  restaurantId: string,
+): Promise<EventInfo | null> => {
+  const row = await db.event.findFirst({ where: { id, restaurantId } });
+
+  return row ? toEvent(row) : null;
+};
 export const createEvent = async (
   input: CreateEventInput,
 ): Promise<EventInfo> => {

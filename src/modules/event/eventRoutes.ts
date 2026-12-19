@@ -3,11 +3,16 @@ import * as eventController from "./eventController.js";
 import authMiddleware from "../../shared/middleware/authMiddleware.js";
 import authorize from "../../shared/middleware/authorize.js";
 import validate from "../../shared/middleware/validate.js";
-import { createEventSchema, updateEventSchema } from "./eventValidators.js";
+import {
+  createEventSchema,
+  createPartnerEventSchema,
+  updateEventSchema,
+  updatePartnerEventSchema,
+} from "./eventValidators.js";
 
 const eventRouter = Router();
 export const adminEventRouter = Router();
-
+export const partnerEventRouter = Router();
 /**
  * @openapi
  * /api/events:
@@ -136,5 +141,94 @@ adminEventRouter.patch(
   eventController.updateEvent,
 );
 adminEventRouter.delete("/:id", eventController.deleteEvent);
+
+
+
+
+partnerEventRouter.use(authMiddleware, authorize("RESTAURANT_OWNER", "ADMIN"));
+
+/**
+ * @openapi
+ * /api/partner/events:
+ *   get:
+ *     tags: [Partner Events]
+ *     summary: List the authenticated partner's events
+ *     description: Returns an empty array when the restaurant has no events.
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Events fetched successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
+ *       404:
+ *         description: Restaurant not found
+ *   post:
+ *     tags: [Partner Events]
+ *     summary: Create an event for the partner's restaurant
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       201:
+ *         description: Event created successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: Restaurant not found
+ */
+partnerEventRouter.get("/", eventController.getPartnerEvents);
+partnerEventRouter.post(
+  "/",
+  validate(createPartnerEventSchema),
+  eventController.createPartnerEvent,
+);
+
+/**
+ * @openapi
+ * /api/partner/events/{id}:
+ *   patch:
+ *     tags: [Partner Events]
+ *     summary: Update one of the partner's events
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       200:
+ *         description: Event updated successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: Restaurant or event not found
+ *   delete:
+ *     tags: [Partner Events]
+ *     summary: Delete one of the partner's events
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       200:
+ *         description: Event deleted successfully
+ *       404:
+ *         description: Restaurant or event not found
+ */
+partnerEventRouter.patch(
+  "/:id",
+  validate(updatePartnerEventSchema),
+  eventController.updatePartnerEvent,
+);
+partnerEventRouter.delete("/:id", eventController.deletePartnerEvent);
+
+
+
 
 export default eventRouter;

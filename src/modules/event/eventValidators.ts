@@ -35,6 +35,7 @@ export const listEventsQuerySchema = yup.object({
     .integer("offset must be an integer")
     .min(0, "offset cannot be negative")
     .default(0),
+  restaurantId: yup.string().trim(),
 });
 
 export const parseListEventsQuery = async (
@@ -119,6 +120,41 @@ export const createEventSchema = yup.object({
 
 export const updateEventSchema = yup
   .object(eventFields)
+  .test("not-empty", "At least one field is required", (value) =>
+    Object.values(value ?? {}).some((field) => field !== undefined),
+  );
+
+export const PARTNER_EVENT_STATUSES = ["DRAFT", "PUBLISHED"] as const;
+
+const emptyToNull = <T>(value: T): T | null =>
+  (value as unknown) === "" ? null : value;
+
+const partnerEventFields = {
+  title: eventFields.title,
+  description: eventFields.description.transform(emptyToNull),
+  eventDate: eventFields.eventDate,
+  startTime: eventFields.startTime,
+  endTime: eventFields.endTime.transform(emptyToNull),
+  image: eventFields.image.transform(emptyToNull),
+  capacity: yup
+    .number()
+    .typeError("capacity must be a number")
+    .integer("capacity must be an integer")
+    .min(1, "capacity must be at least 1")
+    .nullable()
+    .transform((value, original) => (original === "" ? null : value)),
+  status: yup.string().oneOf([...PARTNER_EVENT_STATUSES]),
+};
+
+export const createPartnerEventSchema = yup.object({
+  ...partnerEventFields,
+  title: partnerEventFields.title.required("title is required"),
+  eventDate: partnerEventFields.eventDate.required("eventDate is required"),
+  startTime: partnerEventFields.startTime.required("startTime is required"),
+});
+
+export const updatePartnerEventSchema = yup
+  .object(partnerEventFields)
   .test("not-empty", "At least one field is required", (value) =>
     Object.values(value ?? {}).some((field) => field !== undefined),
   );
