@@ -7,6 +7,7 @@ export type ModerationStatus = (typeof MODERATION_STATUSES)[number];
 export interface Review {
   id: string;
   restaurantId: string;
+  orderId: string | null;
   customerName: string;
   rating: number;
   comment: string | null;
@@ -20,14 +21,23 @@ export type PublicReview = Pick<
   "id" | "customerName" | "rating" | "comment" | "createdAt"
 >;
 
-export interface CreateReviewInput {
-  customerName: string;
+export interface CreateOrderReviewInput {
   rating: number;
   comment?: string | null | undefined;
 }
 
-export interface CreateReviewData extends CreateReviewInput {
+export interface CreateReviewData extends CreateOrderReviewInput {
   restaurantId: string;
+  customerName: string;
+  orderId: string;
+}
+
+export interface OrderForReview {
+  id: string;
+  restaurantId: string;
+  customerName: string;
+  status: string;
+  review: Pick<Review, "id" | "rating" | "comment" | "status"> | null;
 }
 
 export interface ListReviewsQuery {

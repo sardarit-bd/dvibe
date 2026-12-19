@@ -20,12 +20,23 @@ export type EventModel = runtime.Types.Result.DefaultSelection<Prisma.$EventPayl
 
 export type AggregateEvent = {
   _count: EventCountAggregateOutputType | null
+  _avg: EventAvgAggregateOutputType | null
+  _sum: EventSumAggregateOutputType | null
   _min: EventMinAggregateOutputType | null
   _max: EventMaxAggregateOutputType | null
 }
 
+export type EventAvgAggregateOutputType = {
+  capacity: number | null
+}
+
+export type EventSumAggregateOutputType = {
+  capacity: number | null
+}
+
 export type EventMinAggregateOutputType = {
   id: string | null
+  restaurantId: string | null
   title: string | null
   description: string | null
   location: string | null
@@ -33,6 +44,7 @@ export type EventMinAggregateOutputType = {
   endDate: Date | null
   startTime: string | null
   endTime: string | null
+  capacity: number | null
   image: string | null
   category: $Enums.EventCategory | null
   city: string | null
@@ -47,6 +59,7 @@ export type EventMinAggregateOutputType = {
 
 export type EventMaxAggregateOutputType = {
   id: string | null
+  restaurantId: string | null
   title: string | null
   description: string | null
   location: string | null
@@ -54,6 +67,7 @@ export type EventMaxAggregateOutputType = {
   endDate: Date | null
   startTime: string | null
   endTime: string | null
+  capacity: number | null
   image: string | null
   category: $Enums.EventCategory | null
   city: string | null
@@ -68,6 +82,7 @@ export type EventMaxAggregateOutputType = {
 
 export type EventCountAggregateOutputType = {
   id: number
+  restaurantId: number
   title: number
   description: number
   location: number
@@ -75,6 +90,7 @@ export type EventCountAggregateOutputType = {
   endDate: number
   startTime: number
   endTime: number
+  capacity: number
   image: number
   category: number
   city: number
@@ -92,8 +108,17 @@ export type EventCountAggregateOutputType = {
 }
 
 
+export type EventAvgAggregateInputType = {
+  capacity?: true
+}
+
+export type EventSumAggregateInputType = {
+  capacity?: true
+}
+
 export type EventMinAggregateInputType = {
   id?: true
+  restaurantId?: true
   title?: true
   description?: true
   location?: true
@@ -101,6 +126,7 @@ export type EventMinAggregateInputType = {
   endDate?: true
   startTime?: true
   endTime?: true
+  capacity?: true
   image?: true
   category?: true
   city?: true
@@ -115,6 +141,7 @@ export type EventMinAggregateInputType = {
 
 export type EventMaxAggregateInputType = {
   id?: true
+  restaurantId?: true
   title?: true
   description?: true
   location?: true
@@ -122,6 +149,7 @@ export type EventMaxAggregateInputType = {
   endDate?: true
   startTime?: true
   endTime?: true
+  capacity?: true
   image?: true
   category?: true
   city?: true
@@ -136,6 +164,7 @@ export type EventMaxAggregateInputType = {
 
 export type EventCountAggregateInputType = {
   id?: true
+  restaurantId?: true
   title?: true
   description?: true
   location?: true
@@ -143,6 +172,7 @@ export type EventCountAggregateInputType = {
   endDate?: true
   startTime?: true
   endTime?: true
+  capacity?: true
   image?: true
   category?: true
   city?: true
@@ -197,6 +227,18 @@ export type EventAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: EventAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: EventSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: EventMinAggregateInputType
@@ -227,12 +269,15 @@ export type EventGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   _count?: EventCountAggregateInputType | true
+  _avg?: EventAvgAggregateInputType
+  _sum?: EventSumAggregateInputType
   _min?: EventMinAggregateInputType
   _max?: EventMaxAggregateInputType
 }
 
 export type EventGroupByOutputType = {
   id: string
+  restaurantId: string | null
   title: string
   description: string | null
   location: string
@@ -240,6 +285,7 @@ export type EventGroupByOutputType = {
   endDate: Date | null
   startTime: string
   endTime: string | null
+  capacity: number | null
   image: string | null
   category: $Enums.EventCategory
   city: string
@@ -254,6 +300,8 @@ export type EventGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: EventCountAggregateOutputType | null
+  _avg: EventAvgAggregateOutputType | null
+  _sum: EventSumAggregateOutputType | null
   _min: EventMinAggregateOutputType | null
   _max: EventMaxAggregateOutputType | null
 }
@@ -278,6 +326,7 @@ export type EventWhereInput = {
   OR?: Prisma.EventWhereInput[]
   NOT?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
   id?: Prisma.StringFilter<"Event"> | string
+  restaurantId?: Prisma.StringNullableFilter<"Event"> | string | null
   title?: Prisma.StringFilter<"Event"> | string
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   location?: Prisma.StringFilter<"Event"> | string
@@ -285,6 +334,7 @@ export type EventWhereInput = {
   endDate?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringFilter<"Event"> | string
   endTime?: Prisma.StringNullableFilter<"Event"> | string | null
+  capacity?: Prisma.IntNullableFilter<"Event"> | number | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
   category?: Prisma.EnumEventCategoryFilter<"Event"> | $Enums.EventCategory
   city?: Prisma.StringFilter<"Event"> | string
@@ -298,10 +348,12 @@ export type EventWhereInput = {
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  restaurant?: Prisma.XOR<Prisma.RestaurantNullableScalarRelationFilter, Prisma.RestaurantWhereInput> | null
 }
 
 export type EventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  restaurantId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -309,6 +361,7 @@ export type EventOrderByWithRelationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacity?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrder
   city?: Prisma.SortOrder
@@ -322,6 +375,7 @@ export type EventOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  restaurant?: Prisma.RestaurantOrderByWithRelationInput
 }
 
 export type EventWhereUniqueInput = Prisma.AtLeast<{
@@ -329,6 +383,7 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
   OR?: Prisma.EventWhereInput[]
   NOT?: Prisma.EventWhereInput | Prisma.EventWhereInput[]
+  restaurantId?: Prisma.StringNullableFilter<"Event"> | string | null
   title?: Prisma.StringFilter<"Event"> | string
   description?: Prisma.StringNullableFilter<"Event"> | string | null
   location?: Prisma.StringFilter<"Event"> | string
@@ -336,6 +391,7 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   endDate?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringFilter<"Event"> | string
   endTime?: Prisma.StringNullableFilter<"Event"> | string | null
+  capacity?: Prisma.IntNullableFilter<"Event"> | number | null
   image?: Prisma.StringNullableFilter<"Event"> | string | null
   category?: Prisma.EnumEventCategoryFilter<"Event"> | $Enums.EventCategory
   city?: Prisma.StringFilter<"Event"> | string
@@ -349,10 +405,12 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  restaurant?: Prisma.XOR<Prisma.RestaurantNullableScalarRelationFilter, Prisma.RestaurantWhereInput> | null
 }, "id">
 
 export type EventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  restaurantId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -360,6 +418,7 @@ export type EventOrderByWithAggregationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacity?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrder
   city?: Prisma.SortOrder
@@ -374,8 +433,10 @@ export type EventOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EventCountOrderByAggregateInput
+  _avg?: Prisma.EventAvgOrderByAggregateInput
   _max?: Prisma.EventMaxOrderByAggregateInput
   _min?: Prisma.EventMinOrderByAggregateInput
+  _sum?: Prisma.EventSumOrderByAggregateInput
 }
 
 export type EventScalarWhereWithAggregatesInput = {
@@ -383,6 +444,7 @@ export type EventScalarWhereWithAggregatesInput = {
   OR?: Prisma.EventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.EventScalarWhereWithAggregatesInput | Prisma.EventScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Event"> | string
+  restaurantId?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Event"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   location?: Prisma.StringWithAggregatesFilter<"Event"> | string
@@ -390,6 +452,7 @@ export type EventScalarWhereWithAggregatesInput = {
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
   startTime?: Prisma.StringWithAggregatesFilter<"Event"> | string
   endTime?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
+  capacity?: Prisma.IntNullableWithAggregatesFilter<"Event"> | number | null
   image?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   category?: Prisma.EnumEventCategoryWithAggregatesFilter<"Event"> | $Enums.EventCategory
   city?: Prisma.StringWithAggregatesFilter<"Event"> | string
@@ -414,6 +477,7 @@ export type EventCreateInput = {
   endDate?: Date | string | null
   startTime: string
   endTime?: string | null
+  capacity?: number | null
   image?: string | null
   category?: $Enums.EventCategory
   city?: string
@@ -427,10 +491,12 @@ export type EventCreateInput = {
   status?: $Enums.EventStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  restaurant?: Prisma.RestaurantCreateNestedOneWithoutEventsInput
 }
 
 export type EventUncheckedCreateInput = {
   id?: string
+  restaurantId?: string | null
   title: string
   description?: string | null
   location: string
@@ -438,6 +504,7 @@ export type EventUncheckedCreateInput = {
   endDate?: Date | string | null
   startTime: string
   endTime?: string | null
+  capacity?: number | null
   image?: string | null
   category?: $Enums.EventCategory
   city?: string
@@ -462,6 +529,7 @@ export type EventUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
   city?: Prisma.StringFieldUpdateOperationsInput | string
@@ -475,10 +543,12 @@ export type EventUpdateInput = {
   status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  restaurant?: Prisma.RestaurantUpdateOneWithoutEventsNestedInput
 }
 
 export type EventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
@@ -486,6 +556,7 @@ export type EventUncheckedUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
   city?: Prisma.StringFieldUpdateOperationsInput | string
@@ -503,6 +574,7 @@ export type EventUncheckedUpdateInput = {
 
 export type EventCreateManyInput = {
   id?: string
+  restaurantId?: string | null
   title: string
   description?: string | null
   location: string
@@ -510,6 +582,7 @@ export type EventCreateManyInput = {
   endDate?: Date | string | null
   startTime: string
   endTime?: string | null
+  capacity?: number | null
   image?: string | null
   category?: $Enums.EventCategory
   city?: string
@@ -534,6 +607,7 @@ export type EventUpdateManyMutationInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
   city?: Prisma.StringFieldUpdateOperationsInput | string
@@ -551,6 +625,7 @@ export type EventUpdateManyMutationInput = {
 
 export type EventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  restaurantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.StringFieldUpdateOperationsInput | string
@@ -558,6 +633,7 @@ export type EventUncheckedUpdateManyInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
   city?: Prisma.StringFieldUpdateOperationsInput | string
@@ -575,6 +651,7 @@ export type EventUncheckedUpdateManyInput = {
 
 export type EventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  restaurantId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -582,6 +659,7 @@ export type EventCountOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
+  capacity?: Prisma.SortOrder
   image?: Prisma.SortOrder
   category?: Prisma.SortOrder
   city?: Prisma.SortOrder
@@ -597,8 +675,13 @@ export type EventCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type EventAvgOrderByAggregateInput = {
+  capacity?: Prisma.SortOrder
+}
+
 export type EventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  restaurantId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -606,6 +689,7 @@ export type EventMaxOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
+  capacity?: Prisma.SortOrder
   image?: Prisma.SortOrder
   category?: Prisma.SortOrder
   city?: Prisma.SortOrder
@@ -620,6 +704,7 @@ export type EventMaxOrderByAggregateInput = {
 
 export type EventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  restaurantId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -627,6 +712,7 @@ export type EventMinOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
+  capacity?: Prisma.SortOrder
   image?: Prisma.SortOrder
   category?: Prisma.SortOrder
   city?: Prisma.SortOrder
@@ -637,6 +723,20 @@ export type EventMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type EventSumOrderByAggregateInput = {
+  capacity?: Prisma.SortOrder
+}
+
+export type EventListRelationFilter = {
+  every?: Prisma.EventWhereInput
+  some?: Prisma.EventWhereInput
+  none?: Prisma.EventWhereInput
+}
+
+export type EventOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -655,6 +755,14 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EnumEventCategoryFieldUpdateOperationsInput = {
   set?: $Enums.EventCategory
 }
@@ -663,10 +771,258 @@ export type EnumEventStatusFieldUpdateOperationsInput = {
   set?: $Enums.EventStatus
 }
 
+export type EventCreateNestedManyWithoutRestaurantInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput> | Prisma.EventCreateWithoutRestaurantInput[] | Prisma.EventUncheckedCreateWithoutRestaurantInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutRestaurantInput | Prisma.EventCreateOrConnectWithoutRestaurantInput[]
+  createMany?: Prisma.EventCreateManyRestaurantInputEnvelope
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+}
+
+export type EventUncheckedCreateNestedManyWithoutRestaurantInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput> | Prisma.EventCreateWithoutRestaurantInput[] | Prisma.EventUncheckedCreateWithoutRestaurantInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutRestaurantInput | Prisma.EventCreateOrConnectWithoutRestaurantInput[]
+  createMany?: Prisma.EventCreateManyRestaurantInputEnvelope
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+}
+
+export type EventUpdateManyWithoutRestaurantNestedInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput> | Prisma.EventCreateWithoutRestaurantInput[] | Prisma.EventUncheckedCreateWithoutRestaurantInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutRestaurantInput | Prisma.EventCreateOrConnectWithoutRestaurantInput[]
+  upsert?: Prisma.EventUpsertWithWhereUniqueWithoutRestaurantInput | Prisma.EventUpsertWithWhereUniqueWithoutRestaurantInput[]
+  createMany?: Prisma.EventCreateManyRestaurantInputEnvelope
+  set?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  disconnect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  delete?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  update?: Prisma.EventUpdateWithWhereUniqueWithoutRestaurantInput | Prisma.EventUpdateWithWhereUniqueWithoutRestaurantInput[]
+  updateMany?: Prisma.EventUpdateManyWithWhereWithoutRestaurantInput | Prisma.EventUpdateManyWithWhereWithoutRestaurantInput[]
+  deleteMany?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+}
+
+export type EventUncheckedUpdateManyWithoutRestaurantNestedInput = {
+  create?: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput> | Prisma.EventCreateWithoutRestaurantInput[] | Prisma.EventUncheckedCreateWithoutRestaurantInput[]
+  connectOrCreate?: Prisma.EventCreateOrConnectWithoutRestaurantInput | Prisma.EventCreateOrConnectWithoutRestaurantInput[]
+  upsert?: Prisma.EventUpsertWithWhereUniqueWithoutRestaurantInput | Prisma.EventUpsertWithWhereUniqueWithoutRestaurantInput[]
+  createMany?: Prisma.EventCreateManyRestaurantInputEnvelope
+  set?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  disconnect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  delete?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  connect?: Prisma.EventWhereUniqueInput | Prisma.EventWhereUniqueInput[]
+  update?: Prisma.EventUpdateWithWhereUniqueWithoutRestaurantInput | Prisma.EventUpdateWithWhereUniqueWithoutRestaurantInput[]
+  updateMany?: Prisma.EventUpdateManyWithWhereWithoutRestaurantInput | Prisma.EventUpdateManyWithWhereWithoutRestaurantInput[]
+  deleteMany?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+}
+
+export type EventCreateWithoutRestaurantInput = {
+  id?: string
+  title: string
+  description?: string | null
+  location: string
+  eventDate: Date | string
+  endDate?: Date | string | null
+  startTime: string
+  endTime?: string | null
+  capacity?: number | null
+  image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EventUncheckedCreateWithoutRestaurantInput = {
+  id?: string
+  title: string
+  description?: string | null
+  location: string
+  eventDate: Date | string
+  endDate?: Date | string | null
+  startTime: string
+  endTime?: string | null
+  capacity?: number | null
+  image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EventCreateOrConnectWithoutRestaurantInput = {
+  where: Prisma.EventWhereUniqueInput
+  create: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput>
+}
+
+export type EventCreateManyRestaurantInputEnvelope = {
+  data: Prisma.EventCreateManyRestaurantInput | Prisma.EventCreateManyRestaurantInput[]
+  skipDuplicates?: boolean
+}
+
+export type EventUpsertWithWhereUniqueWithoutRestaurantInput = {
+  where: Prisma.EventWhereUniqueInput
+  update: Prisma.XOR<Prisma.EventUpdateWithoutRestaurantInput, Prisma.EventUncheckedUpdateWithoutRestaurantInput>
+  create: Prisma.XOR<Prisma.EventCreateWithoutRestaurantInput, Prisma.EventUncheckedCreateWithoutRestaurantInput>
+}
+
+export type EventUpdateWithWhereUniqueWithoutRestaurantInput = {
+  where: Prisma.EventWhereUniqueInput
+  data: Prisma.XOR<Prisma.EventUpdateWithoutRestaurantInput, Prisma.EventUncheckedUpdateWithoutRestaurantInput>
+}
+
+export type EventUpdateManyWithWhereWithoutRestaurantInput = {
+  where: Prisma.EventScalarWhereInput
+  data: Prisma.XOR<Prisma.EventUpdateManyMutationInput, Prisma.EventUncheckedUpdateManyWithoutRestaurantInput>
+}
+
+export type EventScalarWhereInput = {
+  AND?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+  OR?: Prisma.EventScalarWhereInput[]
+  NOT?: Prisma.EventScalarWhereInput | Prisma.EventScalarWhereInput[]
+  id?: Prisma.StringFilter<"Event"> | string
+  restaurantId?: Prisma.StringNullableFilter<"Event"> | string | null
+  title?: Prisma.StringFilter<"Event"> | string
+  description?: Prisma.StringNullableFilter<"Event"> | string | null
+  location?: Prisma.StringFilter<"Event"> | string
+  eventDate?: Prisma.DateTimeFilter<"Event"> | Date | string
+  endDate?: Prisma.DateTimeNullableFilter<"Event"> | Date | string | null
+  startTime?: Prisma.StringFilter<"Event"> | string
+  endTime?: Prisma.StringNullableFilter<"Event"> | string | null
+  capacity?: Prisma.IntNullableFilter<"Event"> | number | null
+  image?: Prisma.StringNullableFilter<"Event"> | string | null
+  category?: Prisma.EnumEventCategoryFilter<"Event"> | $Enums.EventCategory
+  city?: Prisma.StringFilter<"Event"> | string
+  venueName?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueAddress?: Prisma.StringNullableFilter<"Event"> | string | null
+  venueMapUrl?: Prisma.StringNullableFilter<"Event"> | string | null
+  bookingWhatsapp?: Prisma.StringNullableFilter<"Event"> | string | null
+  tickets?: Prisma.JsonFilter<"Event">
+  highlights?: Prisma.JsonFilter<"Event">
+  policy?: Prisma.JsonFilter<"Event">
+  status?: Prisma.EnumEventStatusFilter<"Event"> | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
+}
+
+export type EventCreateManyRestaurantInput = {
+  id?: string
+  title: string
+  description?: string | null
+  location: string
+  eventDate: Date | string
+  endDate?: Date | string | null
+  startTime: string
+  endTime?: string | null
+  capacity?: number | null
+  image?: string | null
+  category?: $Enums.EventCategory
+  city?: string
+  venueName?: string | null
+  venueAddress?: string | null
+  venueMapUrl?: string | null
+  bookingWhatsapp?: string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.EventStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type EventUpdateWithoutRestaurantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EventUncheckedUpdateWithoutRestaurantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EventUncheckedUpdateManyWithoutRestaurantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  eventDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumEventCategoryFieldUpdateOperationsInput | $Enums.EventCategory
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  venueMapUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bookingWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tickets?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  highlights?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  policy?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  restaurantId?: boolean
   title?: boolean
   description?: boolean
   location?: boolean
@@ -674,6 +1030,7 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   endDate?: boolean
   startTime?: boolean
   endTime?: boolean
+  capacity?: boolean
   image?: boolean
   category?: boolean
   city?: boolean
@@ -687,10 +1044,12 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  restaurantId?: boolean
   title?: boolean
   description?: boolean
   location?: boolean
@@ -698,6 +1057,7 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   endDate?: boolean
   startTime?: boolean
   endTime?: boolean
+  capacity?: boolean
   image?: boolean
   category?: boolean
   city?: boolean
@@ -711,10 +1071,12 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  restaurantId?: boolean
   title?: boolean
   description?: boolean
   location?: boolean
@@ -722,6 +1084,7 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   endDate?: boolean
   startTime?: boolean
   endTime?: boolean
+  capacity?: boolean
   image?: boolean
   category?: boolean
   city?: boolean
@@ -735,10 +1098,12 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
 
 export type EventSelectScalar = {
   id?: boolean
+  restaurantId?: boolean
   title?: boolean
   description?: boolean
   location?: boolean
@@ -746,6 +1111,7 @@ export type EventSelectScalar = {
   endDate?: boolean
   startTime?: boolean
   endTime?: boolean
+  capacity?: boolean
   image?: boolean
   category?: boolean
   city?: boolean
@@ -761,13 +1127,25 @@ export type EventSelectScalar = {
   updatedAt?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "eventDate" | "endDate" | "startTime" | "endTime" | "image" | "category" | "city" | "venueName" | "venueAddress" | "venueMapUrl" | "bookingWhatsapp" | "tickets" | "highlights" | "policy" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "restaurantId" | "title" | "description" | "location" | "eventDate" | "endDate" | "startTime" | "endTime" | "capacity" | "image" | "category" | "city" | "venueName" | "venueAddress" | "venueMapUrl" | "bookingWhatsapp" | "tickets" | "highlights" | "policy" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
+}
+export type EventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
+}
+export type EventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  restaurant?: boolean | Prisma.Event$restaurantArgs<ExtArgs>
+}
 
 export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Event"
-  objects: {}
+  objects: {
+    restaurant: Prisma.$RestaurantPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    restaurantId: string | null
     title: string
     description: string | null
     location: string
@@ -775,6 +1153,7 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     endDate: Date | null
     startTime: string
     endTime: string | null
+    capacity: number | null
     image: string | null
     category: $Enums.EventCategory
     city: string
@@ -1182,6 +1561,7 @@ readonly fields: EventFieldRefs;
  */
 export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  restaurant<T extends Prisma.Event$restaurantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$restaurantArgs<ExtArgs>>): Prisma.Prisma__RestaurantClient<runtime.Types.Result.GetResult<Prisma.$RestaurantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1212,6 +1592,7 @@ export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface EventFieldRefs {
   readonly id: Prisma.FieldRef<"Event", 'String'>
+  readonly restaurantId: Prisma.FieldRef<"Event", 'String'>
   readonly title: Prisma.FieldRef<"Event", 'String'>
   readonly description: Prisma.FieldRef<"Event", 'String'>
   readonly location: Prisma.FieldRef<"Event", 'String'>
@@ -1219,6 +1600,7 @@ export interface EventFieldRefs {
   readonly endDate: Prisma.FieldRef<"Event", 'DateTime'>
   readonly startTime: Prisma.FieldRef<"Event", 'String'>
   readonly endTime: Prisma.FieldRef<"Event", 'String'>
+  readonly capacity: Prisma.FieldRef<"Event", 'Int'>
   readonly image: Prisma.FieldRef<"Event", 'String'>
   readonly category: Prisma.FieldRef<"Event", 'EventCategory'>
   readonly city: Prisma.FieldRef<"Event", 'String'>
@@ -1249,6 +1631,10 @@ export type EventFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  /**
    * Filter, which Event to fetch.
    */
   where: Prisma.EventWhereUniqueInput
@@ -1267,6 +1653,10 @@ export type EventFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  /**
    * Filter, which Event to fetch.
    */
   where: Prisma.EventWhereUniqueInput
@@ -1284,6 +1674,10 @@ export type EventFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Event
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
   /**
    * Filter, which Event to fetch.
    */
@@ -1333,6 +1727,10 @@ export type EventFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  /**
    * Filter, which Event to fetch.
    */
   where?: Prisma.EventWhereInput
@@ -1380,6 +1778,10 @@ export type EventFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Event
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
   /**
    * Filter, which Events to fetch.
    */
@@ -1429,6 +1831,10 @@ export type EventCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  /**
    * The data needed to create a Event.
    */
   data: Prisma.XOR<Prisma.EventCreateInput, Prisma.EventUncheckedCreateInput>
@@ -1462,6 +1868,10 @@ export type EventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.EventCreateManyInput | Prisma.EventCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1476,6 +1886,10 @@ export type EventUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Event
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
   /**
    * The data needed to update a Event.
    */
@@ -1528,6 +1942,10 @@ export type EventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Events to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1542,6 +1960,10 @@ export type EventUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Event
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
   /**
    * The filter to search for the Event to update in case it exists.
    */
@@ -1569,6 +1991,10 @@ export type EventDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  /**
    * Filter which Event to delete.
    */
   where: Prisma.EventWhereUniqueInput
@@ -1589,6 +2015,25 @@ export type EventDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Event.restaurant
+ */
+export type Event$restaurantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Restaurant
+   */
+  select?: Prisma.RestaurantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Restaurant
+   */
+  omit?: Prisma.RestaurantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RestaurantInclude<ExtArgs> | null
+  where?: Prisma.RestaurantWhereInput
+}
+
+/**
  * Event without action
  */
 export type EventDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1600,4 +2045,8 @@ export type EventDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Event
    */
   omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
 }

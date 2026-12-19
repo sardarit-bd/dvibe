@@ -8,6 +8,8 @@ model Review {
   id           String       @id @default(uuid())
   restaurantId String
   restaurant   Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orderId      String?      @unique
+  order        Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
   customerName String
   rating       Int
   comment      String?

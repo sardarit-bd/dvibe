@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import AppError from "../../shared/utils/AppError.js";
-import { ORDER_STATUSES } from "./orderTypes.js";
+import { ORDER_STATUSES, ORDER_TYPES, PAYMENT_METHODS } from "./orderTypes.js";
 import type { ListOrdersQuery } from "./orderTypes.js";
 
 /**
@@ -15,6 +15,18 @@ import type { ListOrdersQuery } from "./orderTypes.js";
  *         customerName: { type: string, example: Sam }
  *         customerPhone: { type: string, example: "+8801700000000" }
  *         notes: { type: string, nullable: true, example: No onions }
+ *         orderType:
+ *           type: string
+ *           enum: [TAKEAWAY, DELIVERY]
+ *           default: TAKEAWAY
+ *         deliveryAddress:
+ *           type: string
+ *           nullable: true
+ *           description: "Required when orderType is DELIVERY"
+ *         paymentMethod:
+ *           type: string
+ *           enum: [CASH]
+ *           default: CASH
  *         items:
  *           type: array
  *           minItems: 1
@@ -48,6 +60,23 @@ export const createOrderSchema = yup.object({
     .matches(PHONE_REGEX, "Customer phone is invalid")
     .required("Customer phone is required"),
   notes: yup.string().trim().max(500, "Notes are too long").nullable(),
+  orderType: yup
+    .string()
+    .oneOf([...ORDER_TYPES], "Invalid order type")
+    .default("TAKEAWAY"),
+  deliveryAddress: yup
+    .string()
+    .trim()
+    .max(200, "Delivery address is too long")
+    .nullable()
+    .when("orderType", {
+      is: "DELIVERY",
+      then: (schema) => schema.required("Delivery address is required"),
+    }),
+  paymentMethod: yup
+    .string()
+    .oneOf([...PAYMENT_METHODS], "Invalid payment method")
+    .default("CASH"),
   items: yup
     .array()
     .of(

@@ -108,6 +108,9 @@ export const findOrderWhatsAppSource = async (
       customerName: true,
       total: true,
       notes: true,
+      orderType: true,
+      deliveryAddress: true,
+      paymentMethod: true,
       items: {
         select: { itemName: true, quantity: true, totalPrice: true },
       },
@@ -178,8 +181,6 @@ export const updateOrderStatus = async (
     }),
   );
 };
-
-
 
 /* ---------- sales ---------- */
 

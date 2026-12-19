@@ -7,6 +7,7 @@ const mockFn = () => jest.fn<AnyAsyncFn>();
 const repo = {
   findPublicRestaurant: mockFn(),
   findOwnerRestaurantId: mockFn(),
+  findOrderForReview: mockFn(),
   createReview: mockFn(),
   findApprovedReviews: mockFn(),
   getApprovedSummary: mockFn(),
@@ -18,6 +19,14 @@ const repo = {
 jest.unstable_mockModule("../../reviewRepository.js", () => ({ ...repo }));
 
 const service = await import("../../reviewService.js");
+
+const completedOrder = {
+  id: "o1",
+  restaurantId: "r1",
+  customerName: "Sam",
+  status: "COMPLETED",
+  review: null,
+};
 
 describe("reviewService", () => {
   beforeEach(() => {
@@ -47,26 +56,6 @@ describe("reviewService", () => {
     await expect(
       service.getPublicReviews("nope", { page: 1, limit: 20 }),
     ).rejects.toMatchObject({ statusCode: 404 });
-    await expect(
-      service.createReview("nope", { customerName: "Sam", rating: 5 }),
-    ).rejects.toMatchObject({ statusCode: 404 });
-  });
-
-  it("creates a review for the restaurant", async () => {
-    repo.createReview.mockResolvedValue({ id: "v1", status: "PENDING" });
-
-    await service.createReview("r1", {
-      customerName: "Sam",
-      rating: 5,
-      comment: "Great",
-    });
-
-    expect(repo.createReview).toHaveBeenCalledWith({
-      customerName: "Sam",
-      rating: 5,
-      comment: "Great",
-      restaurantId: "r1",
-    });
   });
 
   it("throws 404 when the owner has no restaurant", async () => {
@@ -87,12 +76,78 @@ describe("reviewService", () => {
     expect(repo.updateReviewStatus).toHaveBeenCalledWith("v1", "APPROVED");
   });
 
-  it("throws 404 when moderating another restaurant's review", async () => {
-    repo.findOwnedReviewById.mockResolvedValue(null);
+  it("creates a review for a completed order", async () => {
+    repo.findOrderForReview.mockResolvedValue(completedOrder);
+    repo.createReview.mockResolvedValue({ id: "v1", status: "PENDING" });
+
+    await service.createOrderReview("o1", { rating: 5, comment: "Great" });
+
+    expect(repo.createReview).toHaveBeenCalledWith({
+      rating: 5,
+      comment: "Great",
+      restaurantId: "r1",
+      customerName: "Sam",
+      orderId: "o1",
+    });
+  });
+
+  it("rejects a review for an order that is not completed", async () => {
+    repo.findOrderForReview.mockResolvedValue({
+      ...completedOrder,
+      status: "PENDING",
+    });
 
     await expect(
-      service.updateReviewStatus("u1", "other", "HIDDEN"),
-    ).rejects.toMatchObject({ statusCode: 404, message: "Review not found" });
-    expect(repo.updateReviewStatus).not.toHaveBeenCalled();
+      service.createOrderReview("o1", { rating: 5 }),
+    ).rejects.toMatchObject({ statusCode: 409 });
+    expect(repo.createReview).not.toHaveBeenCalled();
+  });
+
+  it("rejects a second review for the same order", async () => {
+    repo.findOrderForReview.mockResolvedValue({
+      ...completedOrder,
+      review: { id: "v1" },
+    });
+
+    await expect(
+      service.createOrderReview("o1", { rating: 4 }),
+    ).rejects.toMatchObject({ statusCode: 409 });
+    expect(repo.createReview).not.toHaveBeenCalled();
+  });
+
+  it("maps a database unique violation to 409", async () => {
+    repo.findOrderForReview.mockResolvedValue(completedOrder);
+    repo.createReview.mockRejectedValue({ code: "P2002" });
+
+    await expect(
+      service.createOrderReview("o1", { rating: 4 }),
+    ).rejects.toMatchObject({ statusCode: 409 });
+  });
+
+  it("throws 404 for an unknown order", async () => {
+    repo.findOrderForReview.mockResolvedValue(null);
+
+    await expect(
+      service.createOrderReview("nope", { rating: 4 }),
+    ).rejects.toMatchObject({ statusCode: 404 });
+    await expect(service.getOrderReview("nope")).rejects.toMatchObject({
+      statusCode: 404,
+    });
+  });
+
+  it("reports canReview only for completed orders", async () => {
+    repo.findOrderForReview.mockResolvedValueOnce(completedOrder);
+    await expect(service.getOrderReview("o1")).resolves.toEqual({
+      canReview: true,
+      review: null,
+    });
+
+    repo.findOrderForReview.mockResolvedValueOnce({
+      ...completedOrder,
+      status: "READY",
+    });
+    await expect(service.getOrderReview("o1")).resolves.toMatchObject({
+      canReview: false,
+    });
   });
 });

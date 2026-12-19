@@ -45,8 +45,10 @@ import { getUploadDir } from "./modules/media/mediaStorage.js";
 import adminUserRoutes from "./modules/user/userRoutes.js";
 import reviewRoutes, {
   partnerRouter as partnerReviewRoutes,
+  orderReviewRouter as orderReviewRoutes,
 } from "./modules/review/reviewRoutes.js";
 const app: Application = express();
+app.set("trust proxy", 1);
 app.use(httpLogger);
 app.use(
   "/uploads",
@@ -152,6 +154,7 @@ app.use("/api/partner/restaurant", partnerRestaurantRoutes);
 app.use("/api/partner/events", partnerEventRoutes);
 app.use("/api/partner/menu", partnerMenuRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/orders", orderReviewRoutes);
 app.use("/api/partner/orders", partnerOrderRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/partner/reservations", partnerReservationRoutes);

@@ -14,7 +14,7 @@ import type {
 
 const MAX_ORDER_NUMBER_ATTEMPTS = 3;
 const MAX_ITEM_QUANTITY = 99;
-
+const PAYMENT_LABELS = { CASH: "Cash" } as const;
 const allowedTransitions: Record<OrderStatus, OrderStatus[]> = {
   PENDING: ["ACCEPTED", "REJECTED", "CANCELLED"],
   ACCEPTED: ["PREPARING", "CANCELLED"],
@@ -125,13 +125,17 @@ export const createOrder = async (
       totalPrice: formatCents(totalCents),
     };
   });
-
+  const orderType = data.orderType ?? "TAKEAWAY";
   const orderData: Omit<CreateOrderData, "orderNumber"> = {
     restaurantId: data.restaurantId,
     customerId,
     customerName: data.customerName,
     customerPhone: data.customerPhone,
     notes: data.notes ?? null,
+    orderType,
+    deliveryAddress:
+      orderType === "DELIVERY" ? (data.deliveryAddress ?? null) : null,
+    paymentMethod: data.paymentMethod ?? "CASH",
     subtotal: formatCents(subtotalCents),
     total: formatCents(subtotalCents),
     items,
@@ -183,15 +187,25 @@ export const getOrderWhatsApp = async (
     throw new AppError("Restaurant WhatsApp number is not available", 404);
   }
 
+  const isDelivery = order.orderType === "DELIVERY";
+
   const lines = [
-    `New takeaway order ${order.orderNumber}`,
+    `New ${isDelivery ? "delivery" : "takeaway"} order ${order.orderNumber}`,
     `Name: ${order.customerName}`,
+  ];
+
+  if (isDelivery && order.deliveryAddress) {
+    lines.push(`Address: ${order.deliveryAddress}`);
+  }
+
+  lines.push(
     "Items:",
     ...order.items.map(
       (item) => `- ${item.quantity} x ${item.itemName} (${item.totalPrice})`,
     ),
     `Total: ${order.total}`,
-  ];
+    `Payment: ${PAYMENT_LABELS[order.paymentMethod]}`,
+  );
 
   if (order.notes) {
     lines.push(`Notes: ${order.notes}`);

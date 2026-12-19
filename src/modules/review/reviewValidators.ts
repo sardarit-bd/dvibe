@@ -5,12 +5,7 @@ import type { ListReviewsQuery } from "./reviewTypes.js";
 
 const emptyToNull = (value: unknown) => (value === "" ? null : value);
 
-export const createReviewSchema = yup.object({
-  customerName: yup
-    .string()
-    .trim()
-    .max(100, "Name is too long")
-    .required("Name is required"),
+export const createOrderReviewSchema = yup.object({
   rating: yup
     .number()
     .typeError("Rating must be a number")

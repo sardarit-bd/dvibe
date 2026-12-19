@@ -25,17 +25,30 @@ export const getPublicReviews = async (
   }
 };
 
-export const createReview = async (
+export const createOrderReview = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const review = await reviewService.createReview(
+    const review = await reviewService.createOrderReview(
       req.params.id as string,
       req.body,
     );
     sendResponse(res, 201, true, "Review submitted successfully", review);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getOrderReview = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> => {
+  try {
+    const result = await reviewService.getOrderReview(req.params.id as string);
+    sendResponse(res, 200, true, "Order review fetched successfully", result);
   } catch (error) {
     next(error);
   }

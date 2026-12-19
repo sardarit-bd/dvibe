@@ -78,6 +78,11 @@ export type Reservation = Prisma.ReservationModel
  */
 export type Restaurant = Prisma.RestaurantModel
 /**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
  * Model SunsetSpot
  * 
  */

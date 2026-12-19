@@ -1,7 +1,7 @@
 import AppError from "../../shared/utils/AppError.js";
 import * as reviewRepository from "./reviewRepository.js";
 import type {
-  CreateReviewInput,
+  CreateOrderReviewInput,
   ListReviewsQuery,
   ModerationStatus,
   Pagination,
@@ -65,13 +65,56 @@ export const getPublicReviews = async (
   };
 };
 
-export const createReview = async (
-  id: string,
-  input: CreateReviewInput,
-): Promise<Review> => {
-  const restaurantId = await getPublicRestaurantId(id);
+const isUniqueViolation = (error: unknown): boolean =>
+  typeof error === "object" &&
+  error !== null &&
+  "code" in error &&
+  (error as { code?: string }).code === "P2002";
 
-  return reviewRepository.createReview({ ...input, restaurantId });
+const getOrder = async (id: string) => {
+  const order = await reviewRepository.findOrderForReview(id);
+
+  if (!order) {
+    throw new AppError("Order not found", 404);
+  }
+
+  return order;
+};
+
+export const getOrderReview = async (id: string) => {
+  const order = await getOrder(id);
+
+  return { canReview: order.status === "COMPLETED", review: order.review };
+};
+
+export const createOrderReview = async (
+  id: string,
+  input: CreateOrderReviewInput,
+): Promise<Review> => {
+  const order = await getOrder(id);
+
+  if (order.status !== "COMPLETED") {
+    throw new AppError("An order can be reviewed once it is completed", 409);
+  }
+
+  if (order.review) {
+    throw new AppError("This order has already been reviewed", 409);
+  }
+
+  try {
+    return await reviewRepository.createReview({
+      ...input,
+      restaurantId: order.restaurantId,
+      customerName: order.customerName,
+      orderId: order.id,
+    });
+  } catch (error) {
+    if (isUniqueViolation(error)) {
+      throw new AppError("This order has already been reviewed", 409);
+    }
+
+    throw error;
+  }
 };
 
 export const getPartnerReviews = async (

@@ -63,6 +63,7 @@ export const ModelName = {
   OrderItem: 'OrderItem',
   Reservation: 'Reservation',
   Restaurant: 'Restaurant',
+  Review: 'Review',
   SunsetSpot: 'SunsetSpot',
   Driver: 'Driver',
   TaxiRequest: 'TaxiRequest',
@@ -87,6 +88,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const EventScalarFieldEnum = {
   id: 'id',
+  restaurantId: 'restaurantId',
   title: 'title',
   description: 'description',
   location: 'location',
@@ -94,6 +96,7 @@ export const EventScalarFieldEnum = {
   endDate: 'endDate',
   startTime: 'startTime',
   endTime: 'endTime',
+  capacity: 'capacity',
   image: 'image',
   category: 'category',
   city: 'city',
@@ -217,6 +220,8 @@ export const OrderScalarFieldEnum = {
   customerPhone: 'customerPhone',
   orderNumber: 'orderNumber',
   orderType: 'orderType',
+  deliveryAddress: 'deliveryAddress',
+  paymentMethod: 'paymentMethod',
   subtotal: 'subtotal',
   total: 'total',
   notes: 'notes',
@@ -275,10 +280,29 @@ export const RestaurantScalarFieldEnum = {
   coverImage: 'coverImage',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  logo: 'logo',
+  takeawayEnabled: 'takeawayEnabled',
+  priceLevel: 'priceLevel',
+  categories: 'categories'
 } as const
 
 export type RestaurantScalarFieldEnum = (typeof RestaurantScalarFieldEnum)[keyof typeof RestaurantScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  restaurantId: 'restaurantId',
+  orderId: 'orderId',
+  customerName: 'customerName',
+  rating: 'rating',
+  comment: 'comment',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
 
 
 export const SunsetSpotScalarFieldEnum = {

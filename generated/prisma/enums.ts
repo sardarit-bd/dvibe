@@ -58,10 +58,18 @@ export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 
 export const OrderType = {
-  TAKEAWAY: 'TAKEAWAY'
+  TAKEAWAY: 'TAKEAWAY',
+  DELIVERY: 'DELIVERY'
 } as const
 
 export type OrderType = (typeof OrderType)[keyof typeof OrderType]
+
+
+export const PaymentMethod = {
+  CASH: 'CASH'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
 
 
 export const ReservationStatus = {
@@ -82,6 +90,15 @@ export const RestaurantStatus = {
 } as const
 
 export type RestaurantStatus = (typeof RestaurantStatus)[keyof typeof RestaurantStatus]
+
+
+export const ReviewStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]
 
 
 export const SunsetSpotStatus = {

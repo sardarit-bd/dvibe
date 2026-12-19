@@ -2,6 +2,7 @@ import { db } from "../../config/database/index.js";
 import type {
   CreateReviewData,
   ListReviewsQuery,
+  OrderForReview,
   PublicReview,
   Review,
   ReviewStatus,
@@ -38,13 +39,29 @@ export const createReview = async (data: CreateReviewData): Promise<Review> => {
   return db.review.create({
     data: {
       restaurantId: data.restaurantId,
+      orderId: data.orderId,
       customerName: data.customerName,
       rating: data.rating,
       comment: data.comment ?? null,
     },
   });
 };
-
+export const findOrderForReview = async (
+  id: string,
+): Promise<OrderForReview | null> => {
+  return db.order.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      restaurantId: true,
+      customerName: true,
+      status: true,
+      review: {
+        select: { id: true, rating: true, comment: true, status: true },
+      },
+    },
+  });
+};
 export const findApprovedReviews = async (
   restaurantId: string,
   page: number,

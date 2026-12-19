@@ -6,12 +6,13 @@ import validate from "../../shared/middleware/validate.js";
 import authMiddleware from "../../shared/middleware/authMiddleware.js";
 import authorize from "../../shared/middleware/authorize.js";
 import {
-  createReviewSchema,
+  createOrderReviewSchema,
   updateReviewStatusSchema,
 } from "./reviewValidators.js";
 
 const publicRouter = Router();
 const partnerRouter = Router();
+const orderReviewRouter = Router();
 
 const submitLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
@@ -44,45 +45,8 @@ const submitLimiter = rateLimit({
  *         description: Invalid query parameters
  *       404:
  *         description: Restaurant not found
- *   post:
- *     tags: [Reviews]
- *     summary: Submit a review
- *     description: >
- *       No account needed. Limited to 5 submissions per hour per IP.
- *       New reviews start as PENDING and show publicly once approved.
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema: { type: string }
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required: [customerName, rating]
- *             properties:
- *               customerName: { type: string, example: Sam }
- *               rating: { type: integer, minimum: 1, maximum: 5, example: 5 }
- *               comment: { type: string, nullable: true }
- *     responses:
- *       201:
- *         description: Review submitted successfully
- *       400:
- *         description: Validation error
- *       404:
- *         description: Restaurant not found
- *       429:
- *         description: Too many requests
  */
 publicRouter.get("/:id/reviews", reviewController.getPublicReviews);
-publicRouter.post(
-  "/:id/reviews",
-  submitLimiter,
-  validate(createReviewSchema),
-  reviewController.createReview,
-);
 
 partnerRouter.use(authMiddleware, authorize("RESTAURANT_OWNER", "ADMIN"));
 
@@ -152,5 +116,60 @@ partnerRouter.patch(
   reviewController.updateReviewStatus,
 );
 
-export { partnerRouter };
+/**
+ * @openapi
+ * /api/orders/{id}/review:
+ *   get:
+ *     tags: [Reviews]
+ *     summary: Check whether an order can be reviewed
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       200:
+ *         description: Returns canReview and the existing review, if any
+ *       404:
+ *         description: Order not found
+ *   post:
+ *     tags: [Reviews]
+ *     summary: Review a completed order
+ *     description: One review per order, only after the order is COMPLETED. Starts as PENDING.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema: { type: string }
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [rating]
+ *             properties:
+ *               rating: { type: integer, minimum: 1, maximum: 5 }
+ *               comment: { type: string, nullable: true }
+ *     responses:
+ *       201:
+ *         description: Review submitted successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: Order not found
+ *       409:
+ *         description: Order not completed or already reviewed
+ *       429:
+ *         description: Too many requests
+ */
+orderReviewRouter.get("/:id/review", reviewController.getOrderReview);
+orderReviewRouter.post(
+  "/:id/review",
+  submitLimiter,
+  validate(createOrderReviewSchema),
+  reviewController.createOrderReview,
+);
+
+export { partnerRouter, orderReviewRouter };
 export default publicRouter;

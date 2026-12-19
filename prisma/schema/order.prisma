@@ -10,25 +10,33 @@ enum OrderStatus {
 
 enum OrderType {
   TAKEAWAY
+  DELIVERY
+}
+
+enum PaymentMethod {
+  CASH
 }
 
 model Order {
-  id            String      @id @default(uuid())
-  restaurantId  String
-  restaurant    Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
-  customerId    String?
-  customer      User?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  customerName  String
-  customerPhone String
-  orderNumber   String      @unique
-  orderType     OrderType   @default(TAKEAWAY)
-  subtotal      Decimal     @db.Decimal(10, 2)
-  total         Decimal     @db.Decimal(10, 2)
-  notes         String?
-  status        OrderStatus @default(PENDING)
-  items         OrderItem[]
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  id              String        @id @default(uuid())
+  restaurantId    String
+  restaurant      Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  customerId      String?
+  customer        User?         @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName    String
+  customerPhone   String
+  orderNumber     String        @unique
+  orderType       OrderType     @default(TAKEAWAY)
+  deliveryAddress String?
+  paymentMethod   PaymentMethod @default(CASH)
+  subtotal        Decimal       @db.Decimal(10, 2)
+  total           Decimal       @db.Decimal(10, 2)
+  notes           String?
+  status          OrderStatus   @default(PENDING)
+  items           OrderItem[]
+  review          Review?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([restaurantId, status])
   @@index([restaurantId, createdAt])
