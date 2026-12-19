@@ -51,23 +51,39 @@ publicRouter.post(
 
 /**
  * @openapi
- * /api/orders/{id}:
- *   get:
+ * /api/orders:
+ *   post:
  *     tags: [Orders]
- *     summary: Get order details
- *     description: The order ID acts as the access token for guest orders.
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema: { type: string }
+ *     summary: Create takeaway order
+ *     description: >
+ *       Requires a signed-in user, and the order is linked to that user.
+ *       Names and prices are read from the menu and stored as snapshots.
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateOrderRequest'
  *     responses:
- *       200:
- *         description: Order fetched successfully
+ *       201:
+ *         description: Order created successfully
+ *       400:
+ *         description: Validation error or unavailable menu item
+ *       401:
+ *         description: Missing, invalid or expired token
  *       404:
- *         description: Order not found
+ *         description: Restaurant not found
+ *       409:
+ *         description: Restaurant is not accepting orders
  */
-publicRouter.get("/:id", orderController.getOrder);
+publicRouter.post(
+  "/",
+  authMiddleware,
+  validate(createOrderSchema),
+  orderController.createOrder,
+);
 
 /**
  * @openapi

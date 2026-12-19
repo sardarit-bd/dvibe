@@ -89,25 +89,33 @@ describe("Reservation API", () => {
   });
 
   describe("POST /api/reservations", () => {
-    it("creates a guest reservation", async () => {
-      mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
-      mockDb.reservation.create.mockResolvedValue(reservationRecord);
+    const post = () => request(app).post("/api/reservations").set(auth);
 
-      const res = await request(app).post("/api/reservations").send(body);
+    beforeEach(() => {
+      asRole("CUSTOMER");
+    });
+
+    it("creates a reservation linked to the user", async () => {
+      mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
+      mockDb.reservation.create.mockResolvedValue({
+        ...reservationRecord,
+        customerId: "u1",
+      });
+
+      const res = await post().send(body);
 
       expect(res.status).toBe(201);
       expect(res.body.success).toBe(true);
       expect(res.body.data.reservationDate).toBe(futureDate);
       expect(res.body.data.reservationTime).toBe("19:30");
       expect(res.body.data.status).toBe("PENDING");
-      expect(mockDb.user.findUnique).not.toHaveBeenCalled();
       expect(mockDb.restaurant.findFirst).toHaveBeenCalledWith({
         where: { id: "r1", status: { in: ["OPEN", "CLOSED"] } },
         select: { id: true },
       });
       expect(createArg().data).toEqual({
         restaurantId: "r1",
-        customerId: null,
+        customerId: "u1",
         customerName: "Sam",
         customerPhone: "+8801700000000",
         reservationDate: toDate(futureDate),
@@ -121,28 +129,16 @@ describe("Reservation API", () => {
       mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
       mockDb.reservation.create.mockResolvedValue(reservationRecord);
 
-      await request(app)
-        .post("/api/reservations")
-        .send({ ...body, specialRequest: "Window table" });
+      await post().send({ ...body, specialRequest: "Window table" });
 
       expect(createArg().data.specialRequest).toBe("Window table");
     });
 
-    it("links the reservation to the user when a valid token is sent", async () => {
-      asRole("CUSTOMER");
-      mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
-      mockDb.reservation.create.mockResolvedValue({
-        ...reservationRecord,
-        customerId: "u1",
-      });
+    it("returns 401 without a token", async () => {
+      const res = await request(app).post("/api/reservations").send(body);
 
-      const res = await request(app)
-        .post("/api/reservations")
-        .set(auth)
-        .send(body);
-
-      expect(res.status).toBe(201);
-      expect(createArg().data.customerId).toBe("u1");
+      expect(res.status).toBe(401);
+      expect(mockDb.reservation.create).not.toHaveBeenCalled();
     });
 
     it("returns 401 when an invalid token is sent", async () => {
@@ -159,22 +155,21 @@ describe("Reservation API", () => {
       mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
       mockDb.reservation.create.mockResolvedValue(reservationRecord);
 
-      await request(app)
-        .post("/api/reservations")
-        .send({ ...body, status: "CONFIRMED", customerId: "hacker" });
+      await post().send({ ...body, status: "CONFIRMED", customerId: "hacker" });
 
       const { data } = createArg();
       expect(data).not.toHaveProperty("status");
-      expect(data.customerId).toBeNull();
+      expect(data.customerId).toBe("u1");
     });
 
     it("accepts a reservation for today", async () => {
       mockDb.restaurant.findFirst.mockResolvedValue({ id: "r1" });
       mockDb.reservation.create.mockResolvedValue(reservationRecord);
 
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, reservationDate: dateOffset(0) });
+      const res = await post().send({
+        ...body,
+        reservationDate: dateOffset(0),
+      });
 
       expect(res.status).toBe(201);
     });
@@ -182,7 +177,7 @@ describe("Reservation API", () => {
     it("returns 404 when the restaurant is not public", async () => {
       mockDb.restaurant.findFirst.mockResolvedValue(null);
 
-      const res = await request(app).post("/api/reservations").send(body);
+      const res = await post().send(body);
 
       expect(res.status).toBe(404);
       expect(res.body.message).toBe("Restaurant not found");
@@ -190,9 +185,10 @@ describe("Reservation API", () => {
     });
 
     it("returns 400 for a date in the past", async () => {
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, reservationDate: dateOffset(-1) });
+      const res = await post().send({
+        ...body,
+        reservationDate: dateOffset(-1),
+      });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toBe("Reservation date cannot be in the past");
@@ -201,9 +197,10 @@ describe("Reservation API", () => {
     });
 
     it("returns 400 for a date more than 90 days ahead", async () => {
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, reservationDate: dateOffset(91) });
+      const res = await post().send({
+        ...body,
+        reservationDate: dateOffset(91),
+      });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toBe(
@@ -213,7 +210,7 @@ describe("Reservation API", () => {
     });
 
     it("returns 400 for an empty body", async () => {
-      const res = await request(app).post("/api/reservations").send({});
+      const res = await post().send({});
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain("Restaurant is required");
@@ -225,9 +222,7 @@ describe("Reservation API", () => {
     });
 
     it("returns 400 for an invalid time", async () => {
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, reservationTime: "25:00" });
+      const res = await post().send({ ...body, reservationTime: "25:00" });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain(
@@ -236,32 +231,24 @@ describe("Reservation API", () => {
     });
 
     it("returns 400 for an impossible calendar date", async () => {
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, reservationDate: "2026-02-30" });
+      const res = await post().send({ ...body, reservationDate: "2026-02-30" });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain("Reservation date is invalid");
     });
 
     it("returns 400 for an invalid guest count", async () => {
-      const zero = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, guestCount: 0 });
+      const zero = await post().send({ ...body, guestCount: 0 });
       expect(zero.status).toBe(400);
       expect(zero.body.message).toContain("Guest count must be at least 1");
 
-      const many = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, guestCount: 21 });
+      const many = await post().send({ ...body, guestCount: 21 });
       expect(many.status).toBe(400);
       expect(many.body.message).toContain("Guest count cannot exceed 20");
     });
 
     it("returns 400 for an invalid phone number", async () => {
-      const res = await request(app)
-        .post("/api/reservations")
-        .send({ ...body, customerPhone: "abc" });
+      const res = await post().send({ ...body, customerPhone: "abc" });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain("Customer phone is invalid");

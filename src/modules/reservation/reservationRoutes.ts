@@ -5,7 +5,7 @@ import validate from "../../shared/middleware/validate.js";
 import authMiddleware from "../../shared/middleware/authMiddleware.js";
 import authorize from "../../shared/middleware/authorize.js";
 import optionalAuth from "../../shared/middleware/optionalAuth.js";
-
+import optionalAuth from "../../shared/middleware/optionalAuth.js";
 import {
   createReservationSchema,
   updateReservationStatusSchema,
@@ -21,11 +21,10 @@ const partnerRouter = Router();
  *     tags: [Reservations]
  *     summary: Create reservation
  *     description: >
- *       Guests can reserve without a token. If a valid bearer token is sent,
- *       the reservation is linked to that user. The date must be today or
- *       later and within 90 days. New reservations start as PENDING.
+ *       Requires a signed-in user, and the reservation is linked to that
+ *       user. The date must be today or later and within 90 days. New
+ *       reservations start as PENDING.
  *     security:
- *       - {}
  *       - bearerAuth: []
  *     requestBody:
  *       required: true
@@ -39,13 +38,13 @@ const partnerRouter = Router();
  *       400:
  *         description: Validation error or date out of range
  *       401:
- *         description: Invalid or expired token
+ *         description: Missing, invalid or expired token
  *       404:
  *         description: Restaurant not found
  */
 publicRouter.post(
   "/",
-  optionalAuth,
+  authMiddleware,
   validate(createReservationSchema),
   reservationController.createReservation,
 );

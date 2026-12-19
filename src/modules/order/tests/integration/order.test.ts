@@ -95,17 +95,25 @@ describe("Order API", () => {
   });
 
   describe("POST /api/orders", () => {
-    it("creates a guest order with price snapshots from the menu", async () => {
+    const post = () => request(app).post("/api/orders").set(auth);
+
+    beforeEach(() => {
+      asRole("CUSTOMER");
+    });
+
+    it("creates an order linked to the user with price snapshots from the menu", async () => {
       openRestaurant();
       mockDb.menuItem.findMany.mockResolvedValue([menuRow]);
-      mockDb.order.create.mockResolvedValue(orderRecord);
+      mockDb.order.create.mockResolvedValue({
+        ...orderRecord,
+        customerId: "u1",
+      });
 
-      const res = await request(app).post("/api/orders").send(orderBody);
+      const res = await post().send(orderBody);
 
       expect(res.status).toBe(201);
       expect(res.body.success).toBe(true);
       expect(res.body.data.orderNumber).toBe("ORD-20261116-ABC123");
-      expect(mockDb.user.findUnique).not.toHaveBeenCalled();
       expect(mockDb.menuItem.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: {
@@ -118,7 +126,7 @@ describe("Order API", () => {
       );
 
       const { data } = createArg();
-      expect(data.customerId).toBeNull();
+      expect(data.customerId).toBe("u1");
       expect(data.subtotal).toBe("11.00");
       expect(data.total).toBe("11.00");
       expect(data.orderNumber).toMatch(/^ORD-\d{8}-[0-9A-F]{6}$/);
@@ -135,22 +143,11 @@ describe("Order API", () => {
       });
     });
 
-    it("links the order to the user when a valid token is sent", async () => {
-      asRole("CUSTOMER");
-      openRestaurant();
-      mockDb.menuItem.findMany.mockResolvedValue([menuRow]);
-      mockDb.order.create.mockResolvedValue({
-        ...orderRecord,
-        customerId: "u1",
-      });
+    it("returns 401 without a token", async () => {
+      const res = await request(app).post("/api/orders").send(orderBody);
 
-      const res = await request(app)
-        .post("/api/orders")
-        .set(auth)
-        .send(orderBody);
-
-      expect(res.status).toBe(201);
-      expect(createArg().data.customerId).toBe("u1");
+      expect(res.status).toBe(401);
+      expect(mockDb.order.create).not.toHaveBeenCalled();
     });
 
     it("returns 401 when an invalid token is sent", async () => {
@@ -168,14 +165,12 @@ describe("Order API", () => {
       mockDb.menuItem.findMany.mockResolvedValue([menuRow]);
       mockDb.order.create.mockResolvedValue(orderRecord);
 
-      await request(app)
-        .post("/api/orders")
-        .send({
-          ...orderBody,
-          status: "COMPLETED",
-          total: 1,
-          items: [{ menuItemId: "i1", quantity: 2, unitPrice: 1 }],
-        });
+      await post().send({
+        ...orderBody,
+        status: "COMPLETED",
+        total: 1,
+        items: [{ menuItemId: "i1", quantity: 2, unitPrice: 1 }],
+      });
 
       const { data } = createArg();
       expect(data).not.toHaveProperty("status");
@@ -190,15 +185,13 @@ describe("Order API", () => {
       mockDb.menuItem.findMany.mockResolvedValue([menuRow]);
       mockDb.order.create.mockResolvedValue(orderRecord);
 
-      await request(app)
-        .post("/api/orders")
-        .send({
-          ...orderBody,
-          items: [
-            { menuItemId: "i1", quantity: 2 },
-            { menuItemId: "i1", quantity: 3 },
-          ],
-        });
+      await post().send({
+        ...orderBody,
+        items: [
+          { menuItemId: "i1", quantity: 2 },
+          { menuItemId: "i1", quantity: 3 },
+        ],
+      });
 
       const { data } = createArg();
       expect(data.subtotal).toBe("27.50");
@@ -216,7 +209,7 @@ describe("Order API", () => {
         .mockRejectedValueOnce({ code: "P2002" })
         .mockResolvedValueOnce(orderRecord);
 
-      const res = await request(app).post("/api/orders").send(orderBody);
+      const res = await post().send(orderBody);
 
       expect(res.status).toBe(201);
       expect(mockDb.order.create).toHaveBeenCalledTimes(2);
@@ -225,7 +218,7 @@ describe("Order API", () => {
     it("returns 404 when the restaurant is not public", async () => {
       mockDb.restaurant.findFirst.mockResolvedValue(null);
 
-      const res = await request(app).post("/api/orders").send(orderBody);
+      const res = await post().send(orderBody);
 
       expect(res.status).toBe(404);
       expect(res.body.message).toBe("Restaurant not found");
@@ -237,7 +230,7 @@ describe("Order API", () => {
         status: "CLOSED",
       });
 
-      const res = await request(app).post("/api/orders").send(orderBody);
+      const res = await post().send(orderBody);
 
       expect(res.status).toBe(409);
       expect(res.body.message).toBe("Restaurant is not accepting orders");
@@ -248,7 +241,7 @@ describe("Order API", () => {
       openRestaurant();
       mockDb.menuItem.findMany.mockResolvedValue([]);
 
-      const res = await request(app).post("/api/orders").send(orderBody);
+      const res = await post().send(orderBody);
 
       expect(res.status).toBe(400);
       expect(res.body.message).toBe("One or more menu items are not available");
@@ -256,7 +249,7 @@ describe("Order API", () => {
     });
 
     it("returns 400 for an empty body", async () => {
-      const res = await request(app).post("/api/orders").send({});
+      const res = await post().send({});
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain("Restaurant is required");
@@ -266,23 +259,20 @@ describe("Order API", () => {
     });
 
     it("returns 400 for empty items and invalid quantity", async () => {
-      const empty = await request(app)
-        .post("/api/orders")
-        .send({ ...orderBody, items: [] });
+      const empty = await post().send({ ...orderBody, items: [] });
       expect(empty.status).toBe(400);
       expect(empty.body.message).toContain("At least one item is required");
 
-      const bad = await request(app)
-        .post("/api/orders")
-        .send({ ...orderBody, items: [{ menuItemId: "i1", quantity: 0 }] });
+      const bad = await post().send({
+        ...orderBody,
+        items: [{ menuItemId: "i1", quantity: 0 }],
+      });
       expect(bad.status).toBe(400);
       expect(bad.body.message).toContain("Quantity must be at least 1");
     });
 
     it("returns 400 for an invalid phone number", async () => {
-      const res = await request(app)
-        .post("/api/orders")
-        .send({ ...orderBody, customerPhone: "abc" });
+      const res = await post().send({ ...orderBody, customerPhone: "abc" });
 
       expect(res.status).toBe(400);
       expect(res.body.message).toContain("Customer phone is invalid");
