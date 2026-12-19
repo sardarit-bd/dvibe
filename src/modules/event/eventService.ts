@@ -3,6 +3,7 @@ import * as eventRepository from "./eventRepository.js";
 import type {
   CreateEventInput,
   EventInfo,
+  EventStatus,
   ListEventsQuery,
   UpdateEventInput,
 } from "./eventTypes.js";
@@ -10,7 +11,7 @@ import type {
 const CAPE_VERDE_TIME_ZONE = "Atlantic/Cape_Verde";
 
 // Cape Verde calendar day at midnight UTC, matching how @db.Date values are read.
-export  const today = (): Date =>
+export const today = (): Date =>
   new Date(
     new Intl.DateTimeFormat("en-CA", {
       timeZone: CAPE_VERDE_TIME_ZONE,
@@ -25,7 +26,26 @@ const assertDateRange = (
     throw new AppError("endDate must not be before eventDate", 400);
   }
 };
+export const assertNotPast = (date: string): void => {
+  if (new Date(date) < today()) {
+    throw new AppError("Event date cannot be in the past", 400);
+  }
+};
 
+export const assertSchedulable = (
+  existing: EventInfo,
+  input: Pick<UpdateEventInput, "eventDate"> & { status?: EventStatus },
+): void => {
+  const newDate =
+    input.eventDate !== undefined && input.eventDate !== existing.eventDate
+      ? input.eventDate
+      : undefined;
+  const isPublishing =
+    input.status === "PUBLISHED" && existing.status !== "PUBLISHED";
+
+  if (newDate) assertNotPast(newDate);
+  else if (isPublishing) assertNotPast(existing.endDate ?? existing.eventDate);
+};
 export const getEvents = async (
   query: ListEventsQuery,
 ): Promise<EventInfo[]> => {
@@ -71,6 +91,7 @@ export const createEvent = async (
   input: CreateEventInput,
 ): Promise<EventInfo> => {
   assertDateRange(input.eventDate, input.endDate);
+  assertNotPast(input.eventDate);
 
   return eventRepository.createEvent(input);
 };
@@ -85,6 +106,7 @@ export const updateEvent = async (
     input.eventDate ?? existing.eventDate,
     input.endDate === undefined ? existing.endDate : input.endDate,
   );
+  assertSchedulable(existing, input);
 
   return eventRepository.updateEvent(id, input);
 };
