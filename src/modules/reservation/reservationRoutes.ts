@@ -4,8 +4,6 @@ import * as reservationController from "./reservationController.js";
 import validate from "../../shared/middleware/validate.js";
 import authMiddleware from "../../shared/middleware/authMiddleware.js";
 import authorize from "../../shared/middleware/authorize.js";
-import optionalAuth from "../../shared/middleware/optionalAuth.js";
-import optionalAuth from "../../shared/middleware/optionalAuth.js";
 import {
   createReservationSchema,
   updateReservationStatusSchema,
